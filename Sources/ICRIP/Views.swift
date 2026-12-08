@@ -14,7 +14,7 @@ struct OverlayView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 10) {
-                Image(systemName: "square.stack.3d.up").foregroundStyle(accent)
+                Image(systemName: "dollarsign.circle.fill").foregroundStyle(accent)
                 Text("ICRIP").font(.system(size: 13, weight: .semibold, design: .rounded)).tracking(2)
                 Text("/ ASSISTANT").font(.system(size: 9, weight: .medium)).tracking(1.5).foregroundStyle(.secondary)
                 Spacer()

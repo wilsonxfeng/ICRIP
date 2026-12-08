@@ -95,7 +95,8 @@ final class OverlayPanel: NSPanel {
 
     private func makeMenu() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "square.stack.3d.up", accessibilityDescription: "ICRIP")
+        statusItem.button?.image = NSImage(systemSymbolName: "dollarsign.circle.fill", accessibilityDescription: "ICRIP")
+        statusItem.button?.image?.isTemplate = true
         let menu = NSMenu()
         for (title, selector) in [("Show / Hide ICRIP", #selector(toggle)), ("Capture & Solve", #selector(capture)),
                                   ("Start / Stop Audio", #selector(audio)), ("Direct Ask On / Off", #selector(directAsk)), ("Settings…", #selector(openSettings)),

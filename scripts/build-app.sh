@@ -13,7 +13,10 @@ mkdir -p dist
 STAGING="$(mktemp -d "$PWD/dist/.build-app.XXXXXX")"
 trap 'rm -rf -- "$STAGING"' EXIT
 APP="$STAGING/ICRIP.app"
-mkdir -p "$APP/Contents/MacOS"
+ICONSET="$STAGING/AppIcon.iconset"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$ICONSET"
+swift scripts/make-app-icon.swift "$ICONSET"
+/usr/bin/iconutil --convert icns --output "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
 cp .build/release/ICRIP "$APP/Contents/MacOS/ICRIP"
 cp scripts/Info.plist "$APP/Contents/Info.plist"
 /usr/bin/strip -x "$APP/Contents/MacOS/ICRIP"
