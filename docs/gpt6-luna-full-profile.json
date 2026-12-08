@@ -1,0 +1,33 @@
+[
+  {
+    "answer" : "- Aurora was a local search index for personal notes, built to make note content searchable rather than scan each note manually.\n- I implemented tokenization and an inverted index, mapping terms to the notes where they appeared so searches could find matches efficiently.\n- The key issue was keeping text processing consistent: I learned that token normalization must work the same way during indexing and searching.\n- Possible takeaway: a search system can miss relevant matches when equivalent terms are represented differently across those two stages.\n- Possible next step: I’d test searches with variations in capitalization and other normalization cases to check that indexing and lookup behave consistently.",
+    "case" : "large-profile-1",
+    "complete_s" : 2.7973361015319824,
+    "first_s" : 1.4480690956115723,
+    "prompt_characters" : 48089,
+    "question" : "What did you build for Aurora, and what did you learn?",
+    "words_per_bullet" : [
+      21,
+      21,
+      22,
+      19,
+      22
+    ]
+  },
+  {
+    "answer" : "- Aurora was a local search index for personal notes, aimed at making it easier to find notes by their contents.\n- I built the core search path: tokenize note text, then store an inverted index that connects each term to matching notes.\n- The main learning was that token normalization has to be consistent when creating the index and processing a search query.\n- If those stages treat a term differently, a search may fail to find a note even when the user expects a match.\n- Possible takeaway: matching the user’s search intent depends on the whole path from stored text to query, not just the index structure.\n- As a next step, I’d add tests for varied capitalization and other normalization cases, then check that indexing and searching handle them alike.",
+    "case" : "large-profile-2",
+    "complete_s" : 3.4029629230499268,
+    "first_s" : 1.9245569705963135,
+    "prompt_characters" : 48089,
+    "question" : "What did you build for Aurora, and what did you learn?",
+    "words_per_bullet" : [
+      20,
+      21,
+      20,
+      22,
+      22,
+      23
+    ]
+  }
+]

@@ -1,0 +1,2537 @@
+{
+  "llms": [
+    {
+      "llm": "gpt-4o-mini",
+      "is_checkpoint": false,
+      "max_tokens_limit": 16384,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4o",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 8192,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4-turbo",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-4-turbo",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-15T00:00:00Z",
+        "replacement_model": "gpt-5.5",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1",
+      "is_checkpoint": false,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1-mini",
+      "is_checkpoint": false,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1-nano",
+      "is_checkpoint": false,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.1",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.2",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.2-chat-latest",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "medium"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-5.2-chat-latest",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gpt-5.2",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4-mini",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4-nano",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.6-sol",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.6-terra",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.6-luna",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-6-astra",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-6-sol",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-6-luna",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-6.1-sol",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard",
+        "fast"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5-mini",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5-nano",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-3.5-turbo",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 16385,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-3.5-turbo",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-15T00:00:00Z",
+        "replacement_model": "gpt-5.5",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-pro",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 2097152,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-pro",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-flash",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.0-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.0-flash",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-03-31T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.0-flash-lite",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.0-flash-lite",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-03-31T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-lite",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-lite",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": "2026-11-30T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 29,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": "2026-11-30T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 29,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3-pro-preview",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "low",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-3-pro-preview",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.1-pro-preview",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3-flash-preview",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.1-pro-preview",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.1-flash-lite-preview",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-3.1-flash-lite-preview",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.1-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.1-flash-lite",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.5-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65535,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.5-flash-lite",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.6-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-3.6-flash",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": "2026-11-19T00:00:00Z",
+        "replacement_model": "gemini-3.8-flash",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 5,
+          "fallback_start_percentage": 10,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.7-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-3.7-flash",
+        "is_deprecated": false,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": "2027-01-28T00:00:00Z",
+        "replacement_model": "gemini-3.8-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-3.8-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-4-argon",
+      "is_checkpoint": false,
+      "max_tokens_limit": 65536,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-4-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 64000,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-opus-4-6",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-opus-4-7",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-opus-4-8",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-opus-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-opus-5-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-4-6",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-5-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 1000000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-4",
+      "is_checkpoint": false,
+      "max_tokens_limit": 64000,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-sonnet-4",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-09-13T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-haiku-4-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-haiku-5-5",
+      "is_checkpoint": false,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 100000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-7-sonnet",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-7-sonnet",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-05-11T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-5-sonnet",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-5-sonnet",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-02-19T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-5-sonnet-v1",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-5-sonnet-v1",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-02-19T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-haiku",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-haiku",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-23T00:00:00Z",
+        "replacement_model": "claude-haiku-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "grok-beta",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "custom-llm",
+      "is_checkpoint": false,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 2097152,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "qwen3-4b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 32768,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "qwen3-30b-a3b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 120000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "qwen3-30b-a3b",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-06-04T00:00:00Z",
+        "replacement_model": "qwen36-35b-a3b",
+        "deprecation_config": {
+          "warning_start_days": 30,
+          "fallback_start_days": 2,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "qwen36-35b-a3b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "qwen35-397b-a17b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-oss-20b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-oss-20b",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "qwen36-35b-a3b",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-oss-120b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-oss-120b",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-06-04T00:00:00Z",
+        "replacement_model": "gemini-3.1-flash-lite",
+        "deprecation_config": {
+          "warning_start_days": 30,
+          "fallback_start_days": 2,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "glm-45-air-fp8",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "glm-45-air-fp8",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-06-04T00:00:00Z",
+        "replacement_model": "qwen35-397b-a17b",
+        "deprecation_config": {
+          "warning_start_days": 30,
+          "fallback_start_days": 2,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "glm-52",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "deepseek-v41-flash",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "max"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "nemotron-35-super-vl-nvfp4",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 64000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-preview-09-2025",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-preview-09-2025",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-lite-preview-09-2025",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-lite-preview-09-2025",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-07-09T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-preview-05-20",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-preview-05-20",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-preview-04-17",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-preview-04-17",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.5-flash-lite-preview-06-17",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.5-flash-lite-preview-06-17",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.0-flash-lite-001",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.0-flash-lite-001",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-03-31T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-2.0-flash-001",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-2.0-flash-001",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-03-31T00:00:00Z",
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-flash-002",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-flash-002",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-flash-001",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 1048576,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-flash-001",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash-lite",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-pro-002",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 2097152,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-pro-002",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gemini-1.5-pro-001",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 2097152,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gemini-1.5-pro-001",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-4@20250514",
+      "is_checkpoint": true,
+      "max_tokens_limit": 64000,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-sonnet-4@20250514",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-09-13T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-sonnet-4-5@20250929",
+      "is_checkpoint": true,
+      "max_tokens_limit": 64000,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-haiku-4-5@20251001",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-7-sonnet@20250219",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-7-sonnet@20250219",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-05-11T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-5-sonnet@20240620",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-5-sonnet@20240620",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-02-19T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-5-sonnet-v2@20241022",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-5-sonnet-v2@20241022",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-02-19T00:00:00Z",
+        "replacement_model": "claude-sonnet-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "claude-3-haiku@20240307",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 200000,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "claude-3-haiku@20240307",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-23T00:00:00Z",
+        "replacement_model": "claude-haiku-4-5",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5-2025-08-07",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.1-2025-11-13",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.2-2025-12-11",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4-2026-03-05",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4-mini-2026-03-17",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.4-nano-2026-03-17",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5.5-2026-04-23",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 272000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "none",
+        "low",
+        "medium",
+        "high",
+        "xhigh"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5-mini-2025-08-07",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-5-nano-2025-08-07",
+      "is_checkpoint": true,
+      "max_tokens_limit": 128000,
+      "max_context_limit": 400000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": [
+        "minimal",
+        "low",
+        "medium",
+        "high"
+      ],
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1-2025-04-14",
+      "is_checkpoint": true,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1-mini-2025-04-14",
+      "is_checkpoint": true,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4.1-nano-2025-04-14",
+      "is_checkpoint": true,
+      "max_tokens_limit": 32768,
+      "max_context_limit": 1047576,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4o-mini-2024-07-18",
+      "is_checkpoint": true,
+      "max_tokens_limit": 16384,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4o-2024-11-20",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4o-2024-08-06",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4o-2024-05-13",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4-0613",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 8192,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4-0314",
+      "is_checkpoint": true,
+      "max_tokens_limit": 8192,
+      "max_context_limit": 8192,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": null,
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-4-turbo-2024-04-09",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 128000,
+      "supports_image_input": true,
+      "supports_document_input": true,
+      "supports_parallel_tool_calls": true,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-4-turbo-2024-04-09",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-15T00:00:00Z",
+        "replacement_model": "gpt-5.5",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-3.5-turbo-0125",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 16385,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-3.5-turbo-0125",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-15T00:00:00Z",
+        "replacement_model": "gpt-5.5",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "gpt-3.5-turbo-1106",
+      "is_checkpoint": true,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 16385,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "gpt-3.5-turbo-1106",
+        "is_deprecated": true,
+        "is_in_warning_period": true,
+        "is_in_fallback_period": true,
+        "fallback_percentage": 100,
+        "provider_deprecation_date": "2026-08-15T00:00:00Z",
+        "replacement_model": "gpt-5.5",
+        "deprecation_config": {
+          "warning_start_days": 90,
+          "fallback_start_days": 30,
+          "fallback_complete_days": 0,
+          "fallback_start_percentage": 25,
+          "fallback_complete_percentage": 100
+        }
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "watt-tool-8b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 32768,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "watt-tool-8b",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    },
+    {
+      "llm": "watt-tool-70b",
+      "is_checkpoint": false,
+      "max_tokens_limit": 4096,
+      "max_context_limit": 32768,
+      "supports_image_input": false,
+      "supports_document_input": false,
+      "supports_parallel_tool_calls": false,
+      "available_reasoning_efforts": null,
+      "available_service_tiers": [
+        "standard"
+      ],
+      "deprecation_info": {
+        "llm": "watt-tool-70b",
+        "is_deprecated": true,
+        "is_in_warning_period": false,
+        "is_in_fallback_period": false,
+        "fallback_percentage": 0,
+        "provider_deprecation_date": null,
+        "replacement_model": "gemini-3.5-flash",
+        "deprecation_config": null
+      },
+      "regional_processing_surcharge": null,
+      "is_approved_for_workspace": null
+    }
+  ],
+  "default_deprecation_config": {
+    "warning_start_days": 90,
+    "fallback_start_days": 60,
+    "fallback_complete_days": 20,
+    "fallback_start_percentage": 25,
+    "fallback_complete_percentage": 100
+  }
+}

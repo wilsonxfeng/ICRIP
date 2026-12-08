@@ -1,0 +1,11 @@
+Another instance of SwiftPM (PID: 32338) is already running using '/Users/wilsonxfeng/Documents/Projects/ICRIP/.build', waiting until that process has finished execution...[0/1] Planning build
+Building for production...
+[0/3] Write sources
+[1/3] Write swift-version--58304C5D6DBC2206.txt
+[3/4] Compiling ICRIPCore CheritonITAssetsProfile.swift
+[4/6] Compiling ICRIP AppModel.swift
+[4/6] Write Objects.LinkFileList
+[5/6] Linking ICRIP
+Build complete! (13.84s)
+Signed ICRIP with a persistent Keychain certificate; verified certificate and bundle identity.
+Built /Users/wilsonxfeng/Documents/Projects/ICRIP/dist/ICRIP.app

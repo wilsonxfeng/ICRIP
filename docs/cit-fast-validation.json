@@ -1,0 +1,50 @@
+[
+  {
+    "answer" : "B. Black Sea. Athens protected “the vital trade route to the Black Sea” with its navy so it could import the grain needed to feed its population. [S1: CiT, lines 55–56]",
+    "case" : "grain",
+    "effort" : "low",
+    "full_source_characters" : 471589,
+    "lookup_seconds" : 7.7438709735870361,
+    "model" : "gpt-5.6-sol",
+    "pass" : true,
+    "seconds" : 5.6464189291000366,
+    "source_characters" : 17058,
+    "tier_requested" : "fast"
+  },
+  {
+    "answer" : "C. Thucydides. The passage explicitly states, “Thucydides was the historian of this momentous conflict.” [S1: CiT, lines 45–46]",
+    "case" : "historian",
+    "effort" : "low",
+    "full_source_characters" : 471589,
+    "lookup_seconds" : 0.15933191776275635,
+    "model" : "gpt-5.6-sol",
+    "pass" : true,
+    "seconds" : 2.9877719879150391,
+    "source_characters" : 17169,
+    "tier_requested" : "fast"
+  },
+  {
+    "answer" : "A. Theater of Dionysus. CiT states that Lycurgus was credited with “the remodeling of the theater of Dionysus.” [S1: CiT, line 2017]",
+    "case" : "late-book",
+    "effort" : "low",
+    "full_source_characters" : 471589,
+    "lookup_seconds" : 0.13434302806854248,
+    "model" : "gpt-5.6-sol",
+    "pass" : true,
+    "seconds" : 3.4968730211257935,
+    "source_characters" : 16850,
+    "tier_requested" : "fast"
+  },
+  {
+    "answer" : "Not supported by the supplied sources. The selected CiT passages identify Walter R. Agard as an author but do not state his favorite breakfast, so none of options A–D can be established.",
+    "case" : "unsupported",
+    "effort" : "low",
+    "full_source_characters" : 471589,
+    "lookup_seconds" : 0.16014397144317627,
+    "model" : "gpt-5.6-sol",
+    "pass" : true,
+    "seconds" : 3.3773959875106812,
+    "source_characters" : 17016,
+    "tier_requested" : "fast"
+  }
+]

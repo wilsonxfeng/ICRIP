@@ -1,0 +1,46 @@
+social-dojo-governance: 4.0s
+- **Situation:** At Social Dojo, learning and AI data needed clearer documentation.
+- **Task:** Make data quality and AI use easier to review.
+- **Action:**
+  - Catalogued fields, sources, definitions, and validation rules.
+  - Inventoried AI purposes, inputs, limitations, and privacy risks.
+  - Automated checks for missing links and inconsistent timestamps.
+- **Result:** Produced an actionable review report with documented correction steps.
+
+question-continuation: 3.1s
+- **Situation:** A new GenAI use case needs a reviewable inventory entry.
+
+- **Task:** Capture accountability, risks, controls, and required follow-up.
+
+- **Action:**
+  - Record purpose, owner, data sensitivity, users, and outputs.
+  - Assess privacy, bias, hallucination, security, and human oversight.
+  - Document limitations, action owners, deadlines, status, and evidence.
+
+- **Expected result:** An auditable record supporting approval and ongoing review.
+
+honest-missing-incident: 2.9s
+[Add the actual incident, your actions, and outcome.]
+
+ataccama-experience: 2.9s
+My closest experience is cataloguing Social Dojo’s data through a dictionary linking definitions, sources, and validation rules. I also documented AI inputs and risks. That transfers to maintaining catalog metadata in Ataccama. For reference data management, my RZ Artistry glossary work with standardized statuses, owners, and allowed transitions is directly relevant.
+
+verbal-sql: 3.3s
+I’d group records by the intended key, count each group, and return keys with counts above one.
+
+I’d flag null keys separately because grouping them could create misleading duplicates.
+
+I’d send both exception sets to a review table or report with record identifiers, issue type, timestamp, and review status; I wouldn’t automatically delete or correct them.
+
+rz-reconciliation: 3.1s
+- **Situation:** RZ Artistry had three booking workflows and payment records.
+
+- **Task:** Connect shared definitions, ownership, and payment status consistency.
+
+- **Action:**
+  - Defined availability, appointment, and payment statuses.
+  - Assigned role ownership and allowed status transitions.
+  - Reconciled Stripe outcomes with appointments, logging mismatches.
+
+- **Result:** Administrators received documented exceptions and correction steps for review.
+

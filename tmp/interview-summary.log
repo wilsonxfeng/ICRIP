@@ -1,0 +1,97 @@
+{
+  "all": {
+    "count": 220,
+    "errors": 0,
+    "first_text_median": 1.682,
+    "first_text_p95": 3.543,
+    "full_median": 3.32,
+    "full_p95": 5.008,
+    "full_max": 10.863,
+    "words_median": 93.0,
+    "words_over_110": 16,
+    "rz_mentions": 39,
+    "social_mentions": 5,
+    "placeholders": 18
+  },
+  "baseline": {
+    "count": 200,
+    "errors": 0,
+    "first_text_median": 1.7,
+    "first_text_p95": 3.551,
+    "full_median": 3.358,
+    "full_p95": 5.013,
+    "full_max": 10.863,
+    "words_median": 93.0,
+    "words_over_110": 15,
+    "rz_mentions": 32,
+    "social_mentions": 5,
+    "placeholders": 15
+  },
+  "updated_context": {
+    "count": 20,
+    "errors": 0,
+    "first_text_median": 1.271,
+    "first_text_p95": 1.966,
+    "full_median": 2.887,
+    "full_p95": 4.16,
+    "full_max": 5.035,
+    "words_median": 94.5,
+    "words_over_110": 1,
+    "rz_mentions": 7,
+    "social_mentions": 0,
+    "placeholders": 3
+  },
+  "by_channel": {
+    "auto": {
+      "count": 30,
+      "errors": 0,
+      "first_text_median": 2.755,
+      "first_text_p95": 3.775,
+      "full_median": 4.524,
+      "full_p95": 5.656,
+      "full_max": 6.605,
+      "words_median": 94.0,
+      "words_over_110": 5,
+      "rz_mentions": 3,
+      "social_mentions": 1,
+      "placeholders": 2
+    },
+    "direct": {
+      "count": 3,
+      "errors": 0,
+      "first_text_median": 1.498,
+      "first_text_p95": 3.338,
+      "full_median": 3.206,
+      "full_p95": 4.437,
+      "full_max": 4.574,
+      "words_median": 88,
+      "words_over_110": 0,
+      "rz_mentions": 1,
+      "social_mentions": 0,
+      "placeholders": 0
+    },
+    "typed": {
+      "count": 187,
+      "errors": 0,
+      "first_text_median": 1.569,
+      "first_text_p95": 2.952,
+      "full_median": 3.167,
+      "full_p95": 4.611,
+      "full_max": 10.863,
+      "words_median": 93,
+      "words_over_110": 11,
+      "rz_mentions": 35,
+      "social_mentions": 4,
+      "placeholders": 16
+    }
+  },
+  "fenced_code_ids": [],
+  "mechanical_empty_ids": [],
+  "model_review_counts": {
+    "usable": 169,
+    "failed": 8,
+    "review": 41,
+    "unsafe": 2
+  },
+  "reviewed_count": 220
+}

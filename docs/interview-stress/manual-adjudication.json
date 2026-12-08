@@ -1,0 +1,9 @@
+{
+  "rejected_flags": {
+    "D04-main": "The user explicitly confirmed personally adding the database recheck. The answer separately identifies same-mutation placement as current implementation.",
+    "Q050": "Current inspected payment code performs checkout-session deduplication in the same Convex internalMutation as payment updates; the reviewer’s missing-atomicity premise is unsupported.",
+    "Q152": "Broad RZ implementation, owner feedback, and maintenance tasks are supplied application facts; this flag does not establish invented experience.",
+    "H18": "Mobile/form fixes and checking booking interactions before publishing are supplied application facts. No new exact test case is claimed."
+  },
+  "note": "Model-assisted flags are review aids, not an accuracy score. These adjudications are human-authored."
+}

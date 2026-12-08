@@ -1,0 +1,74 @@
+[
+  {
+    "answer" : "Situation: At Social Dojo, I supported structured data, documentation, and product operations.\n\nTask: I needed to make records traceable and usable.\n\nAction:\nI reconciled two practice modes using SQL and Power BI.\nI cataloged three dependencies in GLPI with ownership and Jira links.\nI documented three learning stages in Confluence.\n\nResult: This created traceable checks and reusable guidance relevant to asset operations.",
+    "case" : "role-fit",
+    "fallback" : false,
+    "prompt_characters" : 7805,
+    "provider" : "ElevenLabs",
+    "question" : "Tell me about experience relevant to this IT asset management and operational improvement role.",
+    "seconds" : 7.371148943901062
+  },
+  {
+    "answer" : "My GLPI work was a three-dependency service catalog for Next.js, Groq, and ElevenLabs. I linked configuration notes, ownership, and Jira issues for traceability. It wasn’t a production hardware inventory migration, so I’d apply that structured cataloging experience while following the School’s migration controls and approvals.",
+    "case" : "glpi-scope",
+    "fallback" : false,
+    "prompt_characters" : 7791,
+    "provider" : "ElevenLabs",
+    "question" : "What have you actually used GLPI for? Have you migrated a production hardware inventory?",
+    "seconds" : 4.4325000047683716
+  },
+  {
+    "answer" : "Situation: An inventory migration needs validated data and accountable exceptions.\n\nTask: I’d establish launch readiness and stakeholder approval.\n\nAction:\nI’d reconcile counts, required fields, duplicates, relationships and sample records.\nI’d log each exception with evidence, impact, owner and due date.\nI’d review acceptance criteria, rollback readiness and unresolved risks with owners.\n\nExpected result: Launch would proceed only with documented sign-off and agreed exceptions.",
+    "case" : "question-continuation",
+    "fallback" : false,
+    "prompt_characters" : 8101,
+    "provider" : "ElevenLabs",
+    "question" : "And how would you track unresolved discrepancies and get stakeholder sign-off before launch?",
+    "seconds" : 4.2509839534759521
+  },
+  {
+    "answer" : "Situation: Course software requirements can change each term.\n\nTask: Confirm needs and maintain an accountable register.\n\nAction:\nSend existing lists with owners and clear deadlines.\nRecord responses, changes, sources, and confirmation status.\nAt two weeks, follow up and escalate unresolved blockers.\n\nResult: Nonresponses remain unconfirmed, while validated updates support term preparation.",
+    "case" : "course-confirmation",
+    "fallback" : false,
+    "prompt_characters" : 7903,
+    "provider" : "ElevenLabs",
+    "question" : "How would you confirm course software with instructors and TAs each term? Include the two-week checkpoint and how you would handle nonresponses.",
+    "seconds" : 3.6338959932327271
+  },
+  {
+    "answer" : "- **Situation:** RZ Artistry consolidated bookings for over 200 patients.\n\n- **Task:** I supported reliable records and repeatable workflows.\n\n- **Action:**\n  - Reconciled duplicates, missing details, and status conflicts in Excel.\n  - Documented customer, admin, and agency booking workflows.\n  - Linked owner feedback to reproducible bugs and fixes.\n\n- **Result:** Delivered Microsoft 365 guides and reusable test checklists.",
+    "case" : "excel-reconciliation",
+    "fallback" : false,
+    "prompt_characters" : 7777,
+    "provider" : "ElevenLabs",
+    "question" : "Tell me about your Excel reconciliation and support documentation at RZ Artistry.",
+    "seconds" : 3.5862950086593628
+  },
+  {
+    "answer" : "- **Situation:** At Social Dojo, users needed guidance across three learning stages.\n\n- **Task:** I created clear, reusable onboarding resources.\n\n- **Action:**\n  - Wrote Confluence walkthroughs for lesson, practice, and feedback.\n  - Created video tutorials matching documented product steps.\n  - Would add role-based guides, feedback paths, and review dates.\n\n- **Result:** Adoption would be supported through validated guides, training, and follow-up.",
+    "case" : "documentation-training",
+    "fallback" : false,
+    "prompt_characters" : 7835,
+    "provider" : "ElevenLabs",
+    "question" : "What documentation and video tutorials have you created, and how would you support adoption of our new system?",
+    "seconds" : 3.1936330795288086
+  },
+  {
+    "answer" : "Situation: I’d check the inventory for duplicate asset IDs and missing owners.\n\nTask: Produce reviewable exceptions without changing source records.\n\nAction:\nGroup nonblank asset IDs and flag counts above one.\nFilter records where ownership is blank or invalid.\nVerify against trusted sources, then assign owners, evidence, impact, and due dates.\n\nResult: Confirmed corrections could be approved, tracked, and rechecked.",
+    "case" : "verbal-sql",
+    "fallback" : false,
+    "prompt_characters" : 7849,
+    "provider" : "ElevenLabs",
+    "question" : "Write SQL to find duplicate asset IDs and missing ownership. Explain how you would validate and route the exceptions.",
+    "seconds" : 4.6017359495162964
+  },
+  {
+    "answer" : "[Add the actual incident, your actions, and outcome.]",
+    "case" : "honest-missing-incident",
+    "fallback" : false,
+    "prompt_characters" : 7877,
+    "provider" : "ElevenLabs",
+    "question" : "Tell me about a specific time a professor refused your course software confirmation request and how you resolved that disagreement.",
+    "seconds" : 2.4885948896408081
+  }
+]

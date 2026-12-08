@@ -1,0 +1,12 @@
+remotion-team: 4.5s
+- **Situation:** ReMotion was a three-engineer movement-analysis prototype.
+
+- **Task:** I led delivery across AI, movement data, and video.
+
+- **Action:**
+  - Integrated Fastify, TigerData records, and Cloudflare R2.
+  - Translated Gemini intents into validated PostgreSQL queries.
+  - Grounded responses in recorded sessions, repetitions, and timestamps.
+
+- **Result:** We delivered three exercise types with 141 automated tests.
+

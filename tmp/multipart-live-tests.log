@@ -1,0 +1,71 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write swift-version--58304C5D6DBC2206.txt
+Build complete! (0.22s)
+Test Suite 'Selected tests' started at 2026-10-29 09:52:22.985.
+Test Suite 'ICRIPPackageTests.xctest' started at 2026-10-29 09:52:22.987.
+Test Suite 'MultipartLiveTests' started at 2026-10-29 09:52:22.987.
+Test Case '-[ICRIPCoreTests.MultipartLiveTests testLiveMultipartAndNewTopicWhenExplicitlyEnabled]' started.
+Test Case '-[ICRIPCoreTests.MultipartLiveTests testLiveMultipartAndNewTopicWhenExplicitlyEnabled]' passed (21.361 seconds).
+Test Suite 'MultipartLiveTests' passed at 2026-10-29 09:52:44.349.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.361 (21.362) seconds
+Test Suite 'ICRIPPackageTests.xctest' passed at 2026-10-29 09:52:44.349.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.361 (21.362) seconds
+Test Suite 'Selected tests' passed at 2026-10-29 09:52:44.349.
+	 Executed 1 test, with 0 failures (0 unexpected) in 21.361 (21.364) seconds
+MULTIPART initial-example
+QUESTION: A big part of this role involves maintaining existing websites. Can you tell us about a time you had to fix a bug or improve an existing web page?
+ANSWER: On the **Northstar website**, I fixed an existing contact form where the submit button couldn’t be used on mobile.
+
+My goal was to identify the cause without affecting the desktop layout.
+I first reproduced the problem at a narrow viewport, then inspected the page’s CSS and found that another element was overlapping the button.
+
+I corrected the overlap and retested the full form at both mobile and desktop widths.
+After the fix, the submit button worked properly at both sizes.
+It reinforced the importance of reproducing a bug consistently, making a focused change, and checking that the fix doesn’t create regressions elsewhere.
+
+MULTIPART slow-final-clause
+QUESTION: A big part of this role involves maintaining existing websites. Can you tell us about a time you had to fix a bug or improve an existing web page? How did you approach it?
+ANSWER: On the **Northstar website**, I fixed an existing contact form whose submit button was unusable on mobile.
+
+My goal was to resolve the issue without disrupting the desktop layout.
+I first reproduced the bug at a narrow viewport so I could investigate it consistently.
+
+I inspected the CSS and found that another element was overlapping the button.
+I corrected that overlap with a focused CSS change, then tested the complete form at both mobile and desktop widths to check for regressions.
+
+After the fix, the submit button was usable at both widths.
+My approach was to reproduce the problem, isolate the cause, make the smallest necessary change, and verify the page across the affected screen sizes.
+
+MULTIPART referential-followup-after-transcript-rolls
+QUESTION: A big part of this role involves maintaining existing websites. Can you tell us about a time you had to fix a bug or improve an existing web page? How did you approach it? What was the result?
+ANSWER: After the fix, the contact form’s submit button was usable on both mobile and desktop.
+I confirmed that the focused CSS change resolved the overlap at narrow screen widths without disrupting the existing desktop layout.
+
+MULTIPART self-contained-new-question
+QUESTION: And what is a REST API?
+ANSWER: A REST API is a way for applications to communicate over HTTP using predictable URLs and standard methods.
+
+For example, a client might send `GET /users/123` to retrieve a user, or `POST /users` to create one.
+The server usually returns data as JSON along with an HTTP status code.
+
+REST APIs are popular because they’re simple and widely supported, though teams still need clear conventions for authentication, validation, errors, and versioning.
+
+MULTIPART new-question-with-its-own-pronoun
+QUESTION: What is REST and how does it differ from GraphQL?
+ANSWER: REST and GraphQL are both ways for a client to communicate with a server.
+
+With **REST**, data is organized around multiple resource-based endpoints.
+For example, `GET /users/123` might return a user, while another endpoint returns that user’s posts.
+The server decides the response structure.
+
+With **GraphQL**, clients usually send a query to one endpoint and specify exactly which fields and related data they need.
+That can reduce over-fetching and the need for multiple requests.
+
+REST is generally simpler and works naturally with HTTP caching.
+GraphQL offers more flexible data retrieval, but adds complexity around schemas, query performance, authorization, and caching.
+
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

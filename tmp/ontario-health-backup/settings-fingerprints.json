@@ -1,0 +1,12 @@
+{
+  "context": "795880f4e16e1fa37825afb5c17cfadd7e7fae8ddb60b3a6a91e2524f278bc03",
+  "resume": "ec73a304dfc119dc8e0a0a6dfff49f85d96ab63c259dcbb96eb6a1150088b72f",
+  "codingModel": "419255f2bb4c6801939e868fe2cdbbdc34d51742400939d1842d262a1fec749c",
+  "codingEffort": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "conversationModel": "419255f2bb4c6801939e868fe2cdbbdc34d51742400939d1842d262a1fec749c",
+  "conversationEffort": "6c1ff09db3a73dc4a854f695d20d174a848d55f2d743bab2ee1f8fc75be454f3",
+  "conversationProvider": "91268016fe6765efe3f7da96437c04676ed8cd8de778298a0c8ceba6c297f915",
+  "spokenDelivery": "6c67dc13f83949fe089ca86225b136b5f40ac5268ebf92fbefe45f1f94e8064b",
+  "systemPrompts": "b1f1e7b203a454736c2e74c4c38a26465635b3ea21b23cb4e8c2799567c8daaf",
+  "referenceSettings": "640db485f5dc032d27b5384abab014dcfa0115a3e51e92bd0f3464fa8a0ae342"
+}

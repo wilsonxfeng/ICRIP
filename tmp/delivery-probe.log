@@ -1,0 +1,15 @@
+ElevenLabs Hybrid RZ Artistry was a full-stack booking and payments platform I worked on for a local business in Vancouver.
+
+My role involved building the React and Convex booking experience, including role-aware calendars, client records, assisted bookings, and backend status updates. I also integrated Stripe checkout with appointment records so payment and booking status remained understandable for admin review. The platform supported over $700 in payments.
+
+I worked from the owner’s practical needs and used their feedback to refine reusable UI components and service pages. I also fixed mobile layout and form issues, then checked links and booking interactions before publishing customer-facing changes.
+
+One important challenge was preventing nearly simultaneous bookings. I added an explicit availability check in the same atomic database operation that creates the booking hold, so the check and write couldn’t race each other.
+ElevenLabs Full script RZ Artistry is a booking and payments platform I worked on for a local business in Vancouver.
+
+My role was full-stack, using React and Convex. I built booking workflows, role-aware calendars, and client records. I also connected Stripe checkout with appointment records, payment updates, booking status, and an admin review flow. The platform supported over $700 in payments.
+
+A key part of my role was translating the owner’s practical needs into maintainable features. I updated service pages, refined reusable interface components from feedback, fixed mobile layout and form issues, and checked links and booking interactions before publishing customer-facing changes.
+
+One important edge case was two customers trying to reserve the same time almost simultaneously. I added an explicit database availability check within the same atomic booking mutation as the hold insert, rather than trusting availability displayed earlier. That project taught me to think about the complete customer journey, including the less visible backend state behind the interface.
+Swift/ErrorType.swift:254: Fatal error: Error raised at top level: ICRIPCore.ICRIPError.message("ElevenLabs connection failed. Check your network and try Suggest again.")

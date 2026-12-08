@@ -1,0 +1,55 @@
+[0/1] Planning build
+Building for debugging...
+[0/4] Write swift-version--58304C5D6DBC2206.txt
+Build complete! (0.20s)
+Test Suite 'Selected tests' started at 2026-10-28 13:16:27.773.
+Test Suite 'ICRIPPackageTests.xctest' started at 2026-10-28 13:16:27.774.
+Test Suite 'InterviewStressTests' started at 2026-10-28 13:16:27.774.
+Test Case '-[ICRIPCoreTests.InterviewStressTests testLiveInterviewStressWhenExplicitlyEnabled]' started.
+STRESS 1/36 F01 5.02s 73 words completed
+STRESS 2/36 C01 6.42s 204 words completed
+STRESS 3/36 H07 6.94s 124 words completed
+STRESS 4/36 H01 8.15s 166 words completed
+STRESS 5/36 F02 3.38s 83 words completed
+STRESS 6/36 C02 3.37s 168 words completed
+STRESS 7/36 H08 4.27s 110 words completed
+STRESS 8/36 H02 4.51s 154 words completed
+STRESS 9/36 F03 4.42s 134 words completed
+STRESS 10/36 C03 4.00s 215 words completed
+STRESS 11/36 H09 2.62s 15 words completed
+STRESS 12/36 F04 3.40s 134 words completed
+STRESS 13/36 C04 3.74s 144 words completed
+STRESS 14/36 H03 4.87s 178 words completed
+STRESS 15/36 H10 4.60s 129 words completed
+STRESS 16/36 C05 3.39s 121 words completed
+STRESS 17/36 H04 4.42s 168 words completed
+STRESS 18/36 F05 5.94s 130 words completed
+STRESS 19/36 H11 4.38s 134 words completed
+STRESS 20/36 C06 2.92s 124 words completed
+STRESS 21/36 H05 3.40s 119 words completed
+STRESS 22/36 H12 3.86s 137 words completed
+STRESS 23/36 H06 5.50s 155 words completed
+STRESS 24/36 H13 7.18s 161 words completed
+STRESS 25/36 F06 10.97s 191 words completed
+STRESS 26/36 H19 7.86s 149 words completed
+STRESS 27/36 H14 6.13s 135 words completed
+STRESS 28/36 H20 5.52s 182 words completed
+STRESS 29/36 H15 4.72s 135 words completed
+STRESS 30/36 H21 5.14s 158 words completed
+STRESS 31/36 H16 4.20s 134 words completed
+STRESS 32/36 H17 5.27s 160 words completed
+STRESS 33/36 H22 6.68s 172 words completed
+STRESS 34/36 H18 5.10s 168 words completed
+STRESS 35/36 H23 7.65s 170 words completed
+STRESS 36/36 H24 4.70s 165 words completed
+Test Case '-[ICRIPCoreTests.InterviewStressTests testLiveInterviewStressWhenExplicitlyEnabled]' passed (64.257 seconds).
+Test Suite 'InterviewStressTests' passed at 2026-10-28 13:17:32.032.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.257 (64.258) seconds
+Test Suite 'ICRIPPackageTests.xctest' passed at 2026-10-28 13:17:32.032.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.257 (64.258) seconds
+Test Suite 'Selected tests' passed at 2026-10-28 13:17:32.032.
+	 Executed 1 test, with 0 failures (0 unexpected) in 64.257 (64.259) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

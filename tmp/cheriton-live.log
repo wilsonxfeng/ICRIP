@@ -1,0 +1,78 @@
+role-fit: 7.4s
+Situation: At Social Dojo, I supported structured data, documentation, and product operations.
+
+Task: I needed to make records traceable and usable.
+
+Action:
+I reconciled two practice modes using SQL and Power BI.
+I cataloged three dependencies in GLPI with ownership and Jira links.
+I documented three learning stages in Confluence.
+
+Result: This created traceable checks and reusable guidance relevant to asset operations.
+
+glpi-scope: 4.4s
+My GLPI work was a three-dependency service catalog for Next.js, Groq, and ElevenLabs. I linked configuration notes, ownership, and Jira issues for traceability. It wasn’t a production hardware inventory migration, so I’d apply that structured cataloging experience while following the School’s migration controls and approvals.
+
+question-continuation: 4.3s
+Situation: An inventory migration needs validated data and accountable exceptions.
+
+Task: I’d establish launch readiness and stakeholder approval.
+
+Action:
+I’d reconcile counts, required fields, duplicates, relationships and sample records.
+I’d log each exception with evidence, impact, owner and due date.
+I’d review acceptance criteria, rollback readiness and unresolved risks with owners.
+
+Expected result: Launch would proceed only with documented sign-off and agreed exceptions.
+
+course-confirmation: 3.6s
+Situation: Course software requirements can change each term.
+
+Task: Confirm needs and maintain an accountable register.
+
+Action:
+Send existing lists with owners and clear deadlines.
+Record responses, changes, sources, and confirmation status.
+At two weeks, follow up and escalate unresolved blockers.
+
+Result: Nonresponses remain unconfirmed, while validated updates support term preparation.
+
+excel-reconciliation: 3.6s
+- **Situation:** RZ Artistry consolidated bookings for over 200 patients.
+
+- **Task:** I supported reliable records and repeatable workflows.
+
+- **Action:**
+  - Reconciled duplicates, missing details, and status conflicts in Excel.
+  - Documented customer, admin, and agency booking workflows.
+  - Linked owner feedback to reproducible bugs and fixes.
+
+- **Result:** Delivered Microsoft 365 guides and reusable test checklists.
+
+documentation-training: 3.2s
+- **Situation:** At Social Dojo, users needed guidance across three learning stages.
+
+- **Task:** I created clear, reusable onboarding resources.
+
+- **Action:**
+  - Wrote Confluence walkthroughs for lesson, practice, and feedback.
+  - Created video tutorials matching documented product steps.
+  - Would add role-based guides, feedback paths, and review dates.
+
+- **Result:** Adoption would be supported through validated guides, training, and follow-up.
+
+verbal-sql: 4.6s
+Situation: I’d check the inventory for duplicate asset IDs and missing owners.
+
+Task: Produce reviewable exceptions without changing source records.
+
+Action:
+Group nonblank asset IDs and flag counts above one.
+Filter records where ownership is blank or invalid.
+Verify against trusted sources, then assign owners, evidence, impact, and due dates.
+
+Result: Confirmed corrections could be approved, tracked, and rechecked.
+
+honest-missing-incident: 2.5s
+[Add the actual incident, your actions, and outcome.]
+

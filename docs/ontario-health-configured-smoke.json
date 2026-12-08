@@ -1,0 +1,74 @@
+[
+  {
+    "answer": "- **Situation:** RZ Artistry needed one booking platform for three user groups.\n\n- **Task:** I translated scheduling needs into clear, maintainable workflows.\n\n- **Action:**\n  - Mapped customer, administrator, and agency requirements.\n  - Built role-aware calendars and availability selection in React.\n  - Documented appointment statuses and payment data flow.\n\n- **Result:** The platform supported bookings for over 200 patients.",
+    "case": "rz-application",
+    "fallback": false,
+    "prompt_characters": 7755,
+    "provider": "ElevenLabs",
+    "question": "Tell me about a project relevant to this software engineering role and how you handled user requirements.",
+    "seconds": 5.232246041297913
+  },
+  {
+    "answer": "- **Situation:** Social Dojo needed reliable checks before releases.\n\n- **Task:** I supported testing and reproducible integration troubleshooting.\n\n- **Action:**\n  - Tested session creation, transcripts, and feedback rendering.\n  - Automated build and test checks with GitHub Actions.\n  - Used Docker and documented log-based troubleshooting steps.\n\n- **Result:** We gained repeatable checks and clearer local defect reproduction.",
+    "case": "social-dojo-quality",
+    "fallback": false,
+    "prompt_characters": 7725,
+    "provider": "ElevenLabs",
+    "question": "What experience do you have with application testing, CI and reproducible troubleshooting?",
+    "seconds": 3.995661973953247
+  },
+  {
+    "answer": "- **Situation:** A new booking status affects workflows and stored data.\n- **Task:** Clarify requirements, assess risk, and support a safe release.\n- **Action:**\n  - Confirm transitions, permissions, acceptance criteria, and affected integrations.\n  - Assess data, regression, privacy, and rollback risks.\n  - Document prerequisites, environment steps, verification, owners, rollback, escalation.\n- **Result:** Each environment would have clear checks and recovery steps.",
+    "case": "question-continuation",
+    "fallback": false,
+    "prompt_characters": 8143,
+    "provider": "ElevenLabs",
+    "question": "And what would you put in a runbook for Dev, QA, IT and Production, including verification and rollback?",
+    "seconds": 5.309360027313232
+  },
+  {
+    "answer": "Situation: My closest experience is building workflow-based web applications rather than those specific Microsoft tools.\n\nTask: I’d transfer that foundation while learning under senior guidance.\n\nAction:\nI’d connect React role-aware workflows to Power Apps.\nI’d relate backend events to Power Automate.\nI’d apply database and documentation skills in SharePoint.\n\nResult: I could contribute carefully while validating conventions with the team.",
+    "case": "microsoft-assets",
+    "fallback": false,
+    "prompt_characters": 7755,
+    "provider": "ElevenLabs",
+    "question": "Have you used SharePoint Online, Power Apps or Power Automate? What experience could help you learn them?",
+    "seconds": 4.788936972618103
+  },
+  {
+    "answer": "- **Situation:** An API request updates an appointment’s status.\n\n- **Task:** Make the change valid, authorized, and testable.\n\n- **Action:**\n  - Validate identity, appointment ID, and allowed status transitions.\n  - Enforce server-side role and appointment-level permissions.\n  - Test success, invalid transitions, missing records, and unauthorized access.\n\n- **Expected result:** Only permitted updates persist, with clear HTTP responses.",
+    "case": "verbal-code",
+    "fallback": false,
+    "prompt_characters": 7815,
+    "provider": "ElevenLabs",
+    "question": "Write TypeScript code for an API endpoint to update an appointment status. Explain validation, authorization and how you would test it.",
+    "seconds": 3.7625449895858765
+  },
+  {
+    "answer": "[Add the actual incident, your actions, and outcome.]",
+    "case": "honest-missing-incident",
+    "fallback": false,
+    "prompt_characters": 7763,
+    "provider": "ElevenLabs",
+    "question": "Tell me about a specific production outage you caused at RZ Artistry, its root cause and how you resolved it.",
+    "seconds": 2.163003921508789
+  },
+  {
+    "answer": "- **Situation:** ReMotion was a three-engineer movement-analysis prototype.\n\n- **Task:** I led delivery across AI, movement data, and video.\n\n- **Action:**\n  - Integrated Fastify, TigerData records, and Cloudflare R2.\n  - Translated Gemini intents into validated PostgreSQL queries.\n  - Grounded responses in recorded sessions, repetitions, and timestamps.\n\n- **Result:** We delivered three exercise types with 141 automated tests.",
+    "case": "remotion-team",
+    "fallback": false,
+    "prompt_characters": 7775,
+    "provider": "ElevenLabs",
+    "question": "Tell me about your ReMotion team project, the tests and how the AI-assisted queries were grounded in recorded data.",
+    "seconds": 4.519008994102478
+  },
+  {
+    "answer": "Ontario Health appeals to me because I could contribute to reliable, accessible software that supports connected care while learning from senior engineers.\n\nAs a student, I’d clarify requirements and risks first, make small reviewable changes, and test important user flows. I’d minimize sensitive data exposure, avoid logging it, follow established privacy controls, and verify keyboard navigation, labels, loading states, and error handling.",
+    "case": "healthcare-motivation",
+    "fallback": false,
+    "prompt_characters": 7761,
+    "provider": "ElevenLabs",
+    "question": "Why Ontario Health, and how would you approach reliability, privacy and accessibility as a student engineer?",
+    "seconds": 5.066455960273743
+  }
+]

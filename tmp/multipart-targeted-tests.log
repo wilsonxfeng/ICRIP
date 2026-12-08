@@ -1,0 +1,102 @@
+[0/1] Planning build
+Building for debugging...
+[0/9] Write sources
+[3/9] Write swift-version--58304C5D6DBC2206.txt
+[5/12] Compiling ICRIPCore SpokenQuestionContext.swift
+[6/12] Emitting module ICRIPCore
+[7/12] Compiling ICRIPCore Prompt.swift
+[8/13] Compiling ICRIPCore ElevenLabsClient.swift
+[9/23] Compiling ICRIP Views.swift
+[10/23] Emitting module ICRIP
+[11/23] Compiling ICRIP ICRIPApp.swift
+[12/23] Compiling ICRIP AudioService.swift
+[13/23] Compiling ICRIP CaptureService.swift
+[14/23] Compiling ICRIP KeyboardScrolling.swift
+[15/23] Compiling ICRIP AppModel.swift
+[16/23] Compiling ICRIP ReferenceSettingsView.swift
+[17/23] Compiling ICRIP SystemAudioTap.swift
+[18/23] Compiling ICRIP ReferenceImport.swift
+[18/23] Write Objects.LinkFileList
+[19/23] Linking ICRIP
+[20/23] Applying ICRIP
+[22/34] Compiling ICRIPCoreTests InterviewStressTests.swift
+[23/35] Compiling ICRIPCoreTests RateLimitFallbackTests.swift
+[24/35] Compiling ICRIPCoreTests ReferenceSearchTests.swift
+[25/35] Compiling ICRIPCoreTests SpokenQuestionTests.swift
+[26/35] Compiling ICRIPCoreTests MultipartLiveTests.swift
+[27/35] Compiling ICRIPCoreTests LatencyTests.swift
+[28/35] Compiling ICRIPCoreTests ReferenceTests.swift
+[29/35] Emitting module ICRIPCoreTests
+[30/35] Compiling ICRIPCoreTests InterviewModeTests.swift
+[31/35] Compiling ICRIPCoreTests TemplateTests.swift
+[32/35] Compiling ICRIPCoreTests ConversationTests.swift
+[33/35] Compiling ICRIPCoreTests CoreTests.swift
+[33/35] Write Objects.LinkFileList
+[34/35] Linking ICRIPPackageTests
+Build complete! (10.28s)
+Test Suite 'Selected tests' started at 2026-10-29 09:52:01.265.
+Test Suite 'ICRIPPackageTests.xctest' started at 2026-10-29 09:52:01.267.
+Test Suite 'ConversationTests' started at 2026-10-29 09:52:01.267.
+Test Case '-[ICRIPCoreTests.ConversationTests testCodexConversationUsesSameBoundedContextAsFastProvider]' started.
+/Users/wilsonxfeng/Documents/Projects/ICRIP/Tests/ICRIPCoreTests/ConversationTests.swift:39: error: -[ICRIPCoreTests.ConversationTests testCodexConversationUsesSameBoundedContextAsFastProvider] : XCTAssertTrue failed
+Test Case '-[ICRIPCoreTests.ConversationTests testCodexConversationUsesSameBoundedContextAsFastProvider]' failed (0.120 seconds).
+Test Suite 'ConversationTests' failed at 2026-10-29 09:52:01.388.
+	 Executed 1 test, with 1 failure (0 unexpected) in 0.120 (0.120) seconds
+Test Suite 'InterviewModeTests' started at 2026-10-29 09:52:01.388.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testActivityDetectsSpeechButNotQuietBuffers]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testActivityDetectsSpeechButNotQuietBuffers]' passed (0.001 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testCanceledDraftRetainsSetupWhenTranscriptWindowDropsIt]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testCanceledDraftRetainsSetupWhenTranscriptWindowDropsIt]' passed (1.678 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDeliverySwitchReanswersWholeQuestionAndPersistsWithoutChangingProfile]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDeliverySwitchReanswersWholeQuestionAndPersistsWithoutChangingProfile]' passed (0.061 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDirectAskPreemptsBothLanesAndRestoresAutoWithoutReplayingMeeting]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDirectAskPreemptsBothLanesAndRestoresAutoWithoutReplayingMeeting]' passed (2.688 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDirectAskReusesExistingMicrophoneAndDoesNotStopIt]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testDirectAskReusesExistingMicrophoneAndDoesNotStopIt]' passed (0.044 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testJobProfileIsIsolatedAndRespectsPersonalContextSetting]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testJobProfileIsIsolatedAndRespectsPersonalContextSetting]' passed (0.011 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testLongQuestionAndContinuationRetainAllDetailsWithoutOldDrafts]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testLongQuestionAndContinuationRetainAllDetailsWithoutOldDrafts]' passed (2.086 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testMicFailureKeepsPriorityAndAllowsTypedQuestion]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testMicFailureKeepsPriorityAndAllowsTypedQuestion]' passed (0.042 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testModeSwitchStopsDirectAskAndDoesNotOverwriteSavedProfile]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testModeSwitchStopsDirectAskAndDoesNotOverwriteSavedProfile]' passed (0.007 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSlowMultipartQuestionStaysPrimaryAfterEachDraftCompletes]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSlowMultipartQuestionStaysPrimaryAfterEachDraftCompletes]' passed (3.315 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpeechActivityDelaysAnswerUntilActualPause]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpeechActivityDelaysAnswerUntilActualPause]' passed (1.320 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpokenDeliveryPolicyReachesBothProviderFormatsButNotCoding]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpokenDeliveryPolicyReachesBothProviderFormatsButNotCoding]' passed (0.008 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpokenLayoutPreservesFactsMarkdownAndNaturalSentenceBoundaries]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testSpokenLayoutPreservesFactsMarkdownAndNaturalSentenceBoundaries]' passed (0.002 seconds).
+Test Case '-[ICRIPCoreTests.InterviewModeTests testTurnBufferKeepsSetupAcrossRevisionsAndRollingWindows]' started.
+Test Case '-[ICRIPCoreTests.InterviewModeTests testTurnBufferKeepsSetupAcrossRevisionsAndRollingWindows]' passed (0.000 seconds).
+Test Suite 'InterviewModeTests' passed at 2026-10-29 09:52:12.657.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 11.265 (11.269) seconds
+Test Suite 'SpokenQuestionTests' started at 2026-10-29 09:52:12.657.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testIncompleteClauseAndRecognitionRevisionsStayTogether]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testIncompleteClauseAndRecognitionRevisionsStayTogether]' passed (0.001 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testNewQuestionBecomesReferentOfItsOwnFollowup]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testNewQuestionBecomesReferentOfItsOwnFollowup]' passed (0.001 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testResetDiscardsPreviousSessionAndBoundsPreserveBeginningAndEnd]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testResetDiscardsPreviousSessionAndBoundsPreserveBeginningAndEnd]' passed (0.011 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSelfContainedQuestionsStartNewTopicIncludingTheirOwnPronouns]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSelfContainedQuestionsStartNewTopicIncludingTheirOwnPronouns]' passed (0.005 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSeveralFollowupsKeepOriginalScenarioAfterTranscriptRollsAway]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSeveralFollowupsKeepOriginalScenarioAfterTranscriptRollsAway]' passed (0.002 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSharedPromptsKeepWholeQuestionAndIdentifyNewestSpeechInEverySpokenMode]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSharedPromptsKeepWholeQuestionAndIdentifyNewestSpeechInEverySpokenMode]' passed (0.002 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSlowMultipartQuestionKeepsSetupAcrossSubmittedDrafts]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testSlowMultipartQuestionKeepsSetupAcrossSubmittedDrafts]' passed (0.001 seconds).
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testWholeMultipartQuestionIsNeverReducedToLastSentence]' started.
+Test Case '-[ICRIPCoreTests.SpokenQuestionTests testWholeMultipartQuestionIsNeverReducedToLastSentence]' passed (0.000 seconds).
+Test Suite 'SpokenQuestionTests' passed at 2026-10-29 09:52:12.680.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.023 (0.024) seconds
+Test Suite 'ICRIPPackageTests.xctest' failed at 2026-10-29 09:52:12.680.
+	 Executed 23 tests, with 1 failure (0 unexpected) in 11.408 (11.413) seconds
+Test Suite 'Selected tests' failed at 2026-10-29 09:52:12.680.
+	 Executed 23 tests, with 1 failure (0 unexpected) in 11.408 (11.415) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

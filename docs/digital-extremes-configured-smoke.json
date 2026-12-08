@@ -1,0 +1,38 @@
+[
+  {
+    "answer" : "I start by understanding who will use the application and what workflow it needs to support, then I build the smallest maintainable version and refine it through feedback. For RZ Artistry, that meant updating service pages around the owner’s needs, creating reusable booking components, and keeping appointment, payment, and status information understandable.\n\nFor maintenance, I treat existing behavior carefully: I make focused changes, fix issues such as mobile layouts and forms, and check links and the full booking journey before publishing. In this role, I’d apply the same approach while paying attention to responsive design, accessibility, performance, browser compatibility, localization, and clear Git reviews.",
+    "case" : "rz-approach",
+    "fallback" : false,
+    "prompt_characters" : 41717,
+    "provider" : "ElevenLabs",
+    "question" : "How do you approach building and maintaining web applications?",
+    "seconds" : 5.3102060556411743
+  },
+  {
+    "answer" : "I’d build the page with reusable components and keep the content separate so weekly updates are low-risk. I’d test translated descriptions and long labels at several screen sizes, make sure nothing clips or shifts, and optimize images and loading for slower mobile connections. At RZ Artistry, I updated service pages from owner feedback, fixed mobile and form issues, and checked customer-facing changes before publishing.\n\nBefore release, I’d walk through the complete booking journey on mobile and desktop: required-field validation, invalid input, availability, confirmation, cancellation, and clear error states. For payments, I’d use Stripe’s test environment to check successful, declined, cancelled, and delayed outcomes, then verify that the appointment, payment, and booking statuses remain understandable and consistent for the customer and admin.",
+    "case" : "question-continuation",
+    "fallback" : false,
+    "prompt_characters" : 42261,
+    "provider" : "ElevenLabs",
+    "question" : "And before publishing, how would you check the booking form and payments as well?",
+    "seconds" : 3.9197620153427124
+  },
+  {
+    "answer" : "[Add the actual incident, your actions, and outcome.] I’d describe what users or the owner observed, how I limited the impact, what evidence I used to isolate the cause, the fix I made, and how I verified the booking journey afterward. I’d be careful not to call routine mobile layout or form bug fixes a production outage. For future prevention, I would add checks around the affected workflow and monitoring that makes the same failure visible earlier.",
+    "case" : "honest-missing-incident",
+    "fallback" : false,
+    "prompt_characters" : 41723,
+    "provider" : "ElevenLabs",
+    "question" : "Tell me about a specific production outage you fixed at RZ Artistry.",
+    "seconds" : 3.7304149866104126
+  },
+  {
+    "answer" : "Yes. At Social Dojo, I used PHP and Laravel to build campaign pages and admin APIs, along with JavaScript and SQL. I worked with reusable templates, validated forms, and authenticated routes, and I also used HTML and SCSS for responsive layouts. That gave me practical experience working across both Laravel’s backend structure and the customer-facing side of a web application.",
+    "case" : "php-experience",
+    "fallback" : false,
+    "prompt_characters" : 41717,
+    "provider" : "ElevenLabs",
+    "question" : "Have you actually used PHP and Laravel? Tell us briefly where.",
+    "seconds" : 2.3956279754638672
+  }
+]

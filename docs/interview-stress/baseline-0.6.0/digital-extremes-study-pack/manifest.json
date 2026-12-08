@@ -1,0 +1,14 @@
+{
+  "actual_audio_tested" : false,
+  "app_version" : "0.6.0",
+  "context_characters" : 23367,
+  "date" : "2026-10-28",
+  "effort" : "low",
+  "model" : "gpt-5.6-sol",
+  "parallel_sessions" : 4,
+  "pipeline" : "AppModel.suggest \/ automatic received \/ Direct Ask with fake audio",
+  "profile_sha256" : "663c6de231a934e87d909556caaacc6b298c1f0fb109ed423153d1382dfaddd6",
+  "provider" : "ElevenLabs",
+  "questions" : 220,
+  "resume_characters" : 12629
+}

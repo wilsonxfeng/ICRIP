@@ -1,0 +1,44 @@
+ElevenLabs Hybrid RZ Artistry was a full-stack booking and payments project where I helped turn a local business owner’s needs into a practical customer-facing experience.
+
+I built the booking platform using React and Convex, including role-aware calendars and client records. I refined reusable interface components, assisted-booking flows, and backend status updates based on the owner’s feedback.
+
+I also connected Stripe checkout with appointment records, payment updates, booking status, and admin review. The platform supported more than $700 in payments.
+
+One important edge case was two customers trying to reserve the same time almost simultaneously. I added an explicit availability check inside the same atomic database mutation as the booking hold, so it didn’t rely on availability displayed earlier.
+
+Overall, my role combined full-stack development with careful maintenance, including mobile fixes, form fixes, and checking booking interactions before publishing changes.
+ElevenLabs Full script ERROR ElevenLabs connection failed. Check your network and try Suggest again.
+ElevenLabs Cues ERROR ElevenLabs took too long. Try again; check your connection if this persists.
+Codex Hybrid I worked as a **Full-Stack Engineer on RZ Artistry’s booking and payments platform**, helping turn the owner’s practical business needs into customer-facing web features.
+
+- I built parts of the platform with **React and Convex**, including booking flows, role-aware calendars, and client records. I refined reusable UI components and assisted-booking workflows based on the owner’s feedback.
+
+- I connected **Stripe checkout** with appointment records, payment updates, booking status, and admin review. The platform supported over **$700 in payments**.
+
+- One important edge case was two customers trying to reserve the same time almost simultaneously. I added an explicit availability check inside the same atomic database mutation as the booking hold, so it didn’t rely on availability shown roughly 45 seconds earlier.
+
+- I also handled practical maintenance, such as updating service pages, fixing mobile layout and form issues, and checking links and booking interactions before publishing changes.
+
+Overall, it taught me how closely web development connects to **real user needs, reliable workflows, and careful maintenance**.
+Codex Full script **RZ Artistry** is a booking and payments platform I worked on for a local business in Vancouver.
+
+My role was full-stack, using **React and Convex** to build booking flows, role-aware calendars, and client records. I also connected Stripe checkout with appointment records, payment updates, booking status, and admin review. The platform supported over **$700 in payments**.
+
+A big part of the work was understanding what the owner actually needed day to day. I used their feedback to refine reusable interface components, assisted bookings, and backend status updates. I also updated service pages, fixed mobile layout and form issues, and checked links and booking interactions before publishing customer-facing changes.
+
+One technical challenge was preventing two customers from booking the same time almost simultaneously. I added an explicit database availability check within the same atomic booking operation as the booking-hold insert, so the system didn’t rely on availability shown roughly 45 seconds earlier.
+
+That project taught me how closely web development connects technical decisions with practical business workflows and careful maintenance.
+Codex Cues “I worked as a **Full-Stack Engineer** on RZ Artistry’s client booking and payments platform for a local Vancouver business.”
+
+- Built the platform with **React and Convex**, including booking flows, role-aware calendars, and client records.
+
+- Worked from the owner’s practical needs, refining reusable UI components, assisted bookings, service pages, and backend status updates.
+
+- Connected **Stripe checkout** with appointment records, payment updates, booking status, and admin review. The platform supported **over $700 in payments**.
+
+- Handled a concurrency edge case where two customers could choose the same time almost simultaneously. I added an explicit availability check in the same atomic booking mutation as the hold insert.
+
+- Also fixed mobile layout and form issues, then checked links and booking interactions before publishing customer-facing changes.
+
+“It taught me how much careful maintenance and clear booking state matter when a real business depends on the website.”

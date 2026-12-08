@@ -1,0 +1,11 @@
+[
+  {
+    "answer" : "I used GLPI to keep Next.js, Groq, and ElevenLabs in one structured dependency catalog. Linking configuration notes, ownership, and Jira issues helped trace release problems to the affected component and responsible owner.",
+    "case" : "glpi-scope",
+    "fallback" : false,
+    "prompt_characters" : 12835,
+    "provider" : "ElevenLabs",
+    "question" : "Why did you use GLPI in this project?",
+    "seconds" : 4.0157899856567383
+  }
+]

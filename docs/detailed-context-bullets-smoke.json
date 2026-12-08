@@ -1,0 +1,44 @@
+[
+  {
+    "answer" : "- The key product decision was whether to keep adding filters or make the core event information easier to use.\n- In my campus event finder coursework project, I initially prioritized more search filters because I assumed flexibility was the main user need.\n- Feedback from five classmates challenged that assumption: they mainly wanted clear event dates and locations, not additional filtering options.\n- I simplified the event cards to make those details more prominent, then tested the revised version with the same classmates.\n- Possible takeaway: user feedback helped identify the problem, but I learned not to treat positive reactions as proof of product impact.\n- I would now define a measurable outcome before testing, such as successful event discovery, and use that evidence to guide the next decision.",
+    "case" : "learning",
+    "complete_s" : 3.0539840459823608,
+    "question" : "Tell me about a project that changed how you think about product decisions.",
+    "words_per_bullet" : [
+      19,
+      22,
+      19,
+      20,
+      21,
+      23
+    ]
+  },
+  {
+    "answer" : "- The goal was to decide whether users needed more search controls or clearer information on each event.\n- In the campus event finder, feedback from five classmates showed their main need was seeing dates and locations clearly.\n- I used that evidence to simplify the event cards instead of continuing to add filters, then tested the revised version with the same classmates.\n- That supported the usability direction, but the evidence was limited because the group was small and feedback was not a measured behavior or retention outcome.\n- Possible takeaway: I initially treated feature breadth as useful without first validating the underlying user problem.\n- Next time, I would define success before testing, such as whether users find an event faster, and measure that alongside qualitative feedback.",
+    "case" : "analytics",
+    "complete_s" : 2.5611759424209595,
+    "question" : "How did you use evidence and what would you improve next time?",
+    "words_per_bullet" : [
+      17,
+      19,
+      24,
+      25,
+      16,
+      22
+    ]
+  },
+  {
+    "answer" : "- Add [a specific team project] and frame the goal as keeping the work moving while addressing the disagreement fairly.\n- Add [who disagreed, what each person wanted, and why the conflict affected the project or deadline].\n- Add [the action you personally took], such as listening to each perspective, clarifying shared criteria, and agreeing on a decision process.\n- Add [the decision and result], including what changed in the work, timeline, or team collaboration.\n- Possible takeaway: connect the experience to how you learned to separate personal preferences from evidence and shared project goals.\n- If you do not have a leadership example, use a smaller coursework disagreement honestly and clarify your specific contribution rather than claiming formal team leadership.",
+    "case" : "missing-facts",
+    "complete_s" : 3.6863059997558594,
+    "question" : "Describe a time you led a team through conflict.",
+    "words_per_bullet" : [
+      19,
+      16,
+      21,
+      15,
+      19,
+      25
+    ]
+  }
+]

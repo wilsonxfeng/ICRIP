@@ -1,0 +1,50 @@
+[
+  {
+    "answer" : "- Find matching complements in one pass\n- Hash lookups are usually O(1)\n- This reduces time from O(n²) to O(n)\n- Store each value with its index",
+    "case" : "technical",
+    "complete_s" : 1.396793007850647,
+    "question" : "Why use a hash map for two sum?",
+    "words_per_bullet" : [
+      6,
+      5,
+      7,
+      6
+    ]
+  },
+  {
+    "answer" : "- Same value, two different indices\n- Check the complement before storing\n- First 3 is stored at index 0\n- Second 3 finds it, returning [0, 1]",
+    "case" : "duplicates",
+    "complete_s" : 1.1005549430847168,
+    "question" : "How do you handle duplicates when nums is [3, 3] and target is 6?",
+    "words_per_bullet" : [
+      5,
+      5,
+      7,
+      7
+    ]
+  },
+  {
+    "answer" : "- Built a small interpreter for a course project\n- Added parsing and evaluation for expressions\n- Wrote tests for invalid syntax and arithmetic\n- Add [specific language or design challenge] encountered",
+    "case" : "personal",
+    "complete_s" : 1.0821529626846313,
+    "question" : "Tell me about your interpreter project.",
+    "words_per_bullet" : [
+      8,
+      6,
+      7,
+      7
+    ]
+  },
+  {
+    "answer" : "- Add [specific team conflict and leadership example]\n- Clarify the disagreement and its impact\n- Show how you guided a shared solution\n- End with the outcome and lesson learned",
+    "case" : "missing-facts",
+    "complete_s" : 1.0886490345001221,
+    "question" : "Describe a time you led a team through conflict.",
+    "words_per_bullet" : [
+      7,
+      6,
+      7,
+      7
+    ]
+  }
+]

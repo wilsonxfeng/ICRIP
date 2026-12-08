@@ -1,0 +1,58 @@
+[0/1] Planning build
+Building for debugging...
+[0/6] Write sources
+[2/6] Write swift-version--58304C5D6DBC2206.txt
+[4/8] Emitting module ICRIPCore
+[5/8] Compiling ICRIPCore DigitalExtremesProfile.swift
+[6/9] Compiling ICRIPCore Prompt.swift
+[7/12] Emitting module ICRIP
+[8/12] Compiling ICRIP ICRIPApp.swift
+[9/12] Compiling ICRIP Views.swift
+[9/14] Write Objects.LinkFileList
+[10/14] Linking ICRIP
+[11/14] Applying ICRIP
+[13/17] Compiling ICRIPCoreTests InterviewStressTests.swift
+[14/17] Emitting module ICRIPCoreTests
+[15/17] Compiling ICRIPCoreTests InterviewModeTests.swift
+[15/17] Write Objects.LinkFileList
+[16/17] Linking ICRIPPackageTests
+Build complete! (6.27s)
+Test Suite 'Selected tests' started at 2026-10-29 10:22:53.428.
+Test Suite 'ICRIPPackageTests.xctest' started at 2026-10-29 10:22:53.429.
+Test Suite 'MultipartLiveTests' started at 2026-10-29 10:22:53.429.
+Test Case '-[ICRIPCoreTests.MultipartLiveTests testLiveHybridIsCompactWhileFullScriptRetainsDetailWhenEnabled]' started.
+Test Case '-[ICRIPCoreTests.MultipartLiveTests testLiveHybridIsCompactWhileFullScriptRetainsDetailWhenEnabled]' passed (15.143 seconds).
+Test Suite 'MultipartLiveTests' passed at 2026-10-29 10:23:08.572.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.143 (15.143) seconds
+Test Suite 'ICRIPPackageTests.xctest' passed at 2026-10-29 10:23:08.573.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.143 (15.143) seconds
+Test Suite 'Selected tests' passed at 2026-10-29 10:23:08.573.
+	 Executed 1 test, with 0 failures (0 unexpected) in 15.143 (15.145) seconds
+DELIVERY Hybrid: 52 words
+- **Situation:** At **RZ Artistry**, two customers could select the same time slot.
+
+- **Task:** Prevent stale availability from creating conflicting bookings.
+
+- **Action:**
+  - Added explicit database availability checks.
+  - Current implementation atomically checks and holds the booking.
+
+- **Result:** The booking flow no longer relies only on earlier displayed availability.
+
+DELIVERY Full script: 158 words
+At **RZ Artistry**, I worked on a booking platform where two customers could try to reserve the same time slot almost simultaneously.
+
+My goal was to make sure the booking process didn’t rely on availability that might already be stale.
+For example, a slot could appear available when a customer first viewed it, but another customer might reserve it before they completed checkout.
+
+I added an explicit database availability check instead of trusting the slot shown around 45 seconds earlier.
+In the current implementation, that check and the booking hold happen together in the same atomic Convex mutation.
+That distinction is important because a separate check followed by an unprotected write could still allow both requests through.
+
+This improved the reliability of the booking flow by making the database the final source of truth.
+My general approach to maintenance is to understand the edge case, make the smallest focused change, and check the related customer-facing interactions before publishing.
+
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

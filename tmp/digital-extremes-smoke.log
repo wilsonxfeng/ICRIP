@@ -1,0 +1,18 @@
+rz-approach: 4.9s
+I start by understanding what users and stakeholders need, then break the application into maintainable pieces and iterate with feedback. At RZ Artistry, I updated service pages based on the owner’s needs and refined reusable components for booking, calendars, and client records. I also connected Stripe checkout with appointment and booking statuses so the payment flow stayed understandable for admin review.
+
+For maintenance, I make small, careful changes, fix issues such as mobile layouts and forms, and check links and booking interactions before publishing. At Digital Extremes, I’d apply that same approach while learning the team’s review, QA, performance, and localization workflow.
+
+question-continuation: 4.9s
+I’d build the page with reusable responsive components and keep the content separate from the layout, so weekly updates and translations are safer. I’d test long labels at mobile sizes, check keyboard navigation and readability, optimize images, and avoid unnecessary JavaScript for visitors on slow connections. At RZ Artistry, I updated service pages from owner feedback and checked links and booking interactions before publishing.
+
+Before release, I’d walk through the complete booking journey on mobile and desktop: required fields, validation, error states, appointment details, Stripe checkout, cancellation, and admin-visible booking and payment statuses. I’d use test payments and confirm failed or interrupted payments don’t appear successful.
+
+honest-missing-incident: 5.2s
+[Add the actual incident, your actions, and outcome.]
+
+I would first assess the customer impact and stabilize the booking flow, then use logs and recent changes to narrow down the cause. After fixing it, I’d verify the full booking and payment journey, check appointment and payment states, and monitor for recurrence. I’d also document the cause and add safeguards, such as better validation, testing, or monitoring, where appropriate.
+
+php-experience: 13.6s
+Yes. I used PHP and Laravel at Social Dojo, where I worked on campaign pages and admin APIs using JavaScript and SQL as well. I built reusable templates, added validated forms and authenticated routes, and created responsive HTML and SCSS layouts from creative briefs. I also used a local Linux and Apache setup and helped with browser, API, and release checks.
+
