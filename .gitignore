@@ -1,5 +1,9 @@
 .build/
 dist/
+/tmp/
+__pycache__/
+.obsidian/
+.lavish/
 .DS_Store
 *.xcuserstate
 .env*

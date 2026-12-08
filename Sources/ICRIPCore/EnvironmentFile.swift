@@ -29,8 +29,4 @@ public enum EnvironmentFile {
         return key
     }
 
-    public static func discover() -> String {
-        if let path = Bundle.main.object(forInfoDictionaryKey: "ICRIPEnvironmentFile") as? String { return path }
-        return FileManager.default.currentDirectoryPath + "/.env.local"
-    }
 }

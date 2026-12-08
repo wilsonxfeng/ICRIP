@@ -3,54 +3,6 @@ import XCTest
 @testable import ICRIP
 
 final class MultipartLiveTests: XCTestCase {
-    @MainActor func testLiveHybridIsCompactWhileFullScriptRetainsDetailWhenEnabled() async throws {
-        guard ProcessInfo.processInfo.environment["ICRIP_LIVE_HYBRID_TEST"] == "1" else {
-            throw XCTSkip("Set ICRIP_LIVE_HYBRID_TEST=1 for the synthetic live delivery-length check.")
-        }
-        let suite = "icrip-live-hybrid-" + UUID().uuidString
-        let defaults = UserDefaults(suiteName: suite)!
-        defer { defaults.removePersistentDomain(forName: suite) }
-        let app = AppModel(defaults: defaults, conversationClient: CodexClient(serviceTier: "fast"), audio: MultipartAudio(), directAudio: MultipartAudio())
-        defer { app.shutdown() }
-        app.mode = .digitalExtremes; app.automatic = false
-        // Uses only the curated job profile, with no installed preferences/resume.
-        app.question = "A big part of this role involves maintaining existing websites. Can you tell us about a time you had to fix a bug or improve an existing web page? How did you approach it?"
-        var wordCounts = [SpokenDelivery: Int]()
-        for delivery in [SpokenDelivery.hybrid, .full] {
-            app.spokenDelivery = delivery
-            if delivery == .hybrid { app.suggest() }
-            let deadline = Date().addingTimeInterval(90)
-            while app.conversationBusy && Date() < deadline { try await Task.sleep(nanoseconds: 100_000_000) }
-            XCTAssertFalse(app.conversationBusy)
-            XCTAssertNil(app.conversationError)
-            let text = app.conversationTips
-            let words = text.split(whereSeparator: \.isWhitespace).count
-            wordCounts[delivery] = words
-            XCTAssertGreaterThan(words, 0)
-            XCTAssertTrue(text.lowercased().contains("rz artistry"), text)
-            XCTAssertTrue(text.lowercased().contains("same") && (text.lowercased().contains("slot") || text.lowercased().contains("time")), text)
-            if delivery == .hybrid {
-                XCTAssertLessThanOrEqual(words, 80, text)
-                let bullets = text.split(separator: "\n").filter { $0.hasPrefix("- ") }
-                XCTAssertEqual(bullets.count, 4, text)
-                let lines = text.split(separator: "\n")
-                let actionIndex = try XCTUnwrap(lines.firstIndex { $0.contains("**Action") }, text)
-                let steps = lines.dropFirst(actionIndex + 1).prefix { !$0.hasPrefix("- ") }.filter {
-                    $0.trimmingCharacters(in: .whitespaces).hasPrefix("- ")
-                }
-                XCTAssertTrue((2...3).contains(steps.count), text)
-                let stepWords = steps.map { $0.trimmingCharacters(in: .whitespaces).dropFirst(2).split(whereSeparator: \.isWhitespace).count }
-                XCTAssertTrue(stepWords.allSatisfy { $0 <= 10 }, text)
-                XCTAssertLessThanOrEqual(stepWords.reduce(0, +), 25, text)
-                XCTAssertTrue(text.lowercased().contains("atomic"), "Compaction must retain the concurrency guarantee: \(text)")
-                XCTAssertTrue(text.lowercased().contains("availability"), text)
-                XCTAssertTrue(text.lowercased().contains("hold"), text)
-            }
-            print("DELIVERY \(delivery.rawValue): \(words) words\n\(text)\n")
-        }
-        XCTAssertGreaterThan(try XCTUnwrap(wordCounts[.full]), try XCTUnwrap(wordCounts[.hybrid]))
-    }
-
     /// Uses synthetic experience through the actual app pipeline; never records audio,
     /// reads a resume, or modifies the installed app's preferences.
     @MainActor func testLiveMultipartAndNewTopicWhenExplicitlyEnabled() async throws {

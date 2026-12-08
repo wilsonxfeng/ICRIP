@@ -37,17 +37,11 @@ struct OverlayView: View {
 
             DirectAskView(app: app).padding(.horizontal, 18).padding(.bottom, 12)
 
-            if app.mode.isJobInterview, let error = app.error {
-                Text(error).font(.caption).foregroundStyle(Color(red: 0.8, green: 0.64, blue: 0.50))
-                    .textSelection(.enabled).padding(.horizontal, 18).padding(.bottom, 8)
-            }
-
             if app.mode.isSpoken || app.mode == .coding || app.mode == .systemDesign || app.listening || app.audioStarting || !app.conversationTips.isEmpty {
                 ConversationTipsView(app: app)
                     .padding(.horizontal, 18).padding(.bottom, 12)
             }
 
-            if !app.mode.isJobInterview {
             HStack(spacing: 8) {
                 Image(systemName: codingExpanded ? "chevron.down" : "chevron.right").foregroundStyle(accent)
                 Text("SCREEN ANSWER").font(.system(size: 9, weight: .semibold)).tracking(1)
@@ -101,7 +95,6 @@ struct OverlayView: View {
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.frame(height: app.mode == .coding || app.mode == .systemDesign ? 150 : 280)
             }
-            }
 
             Divider().opacity(0.25)
             HStack(alignment: .center, spacing: 12) {
@@ -138,7 +131,7 @@ struct ConversationTipsView: View {
                 Image(systemName: "text.bubble").foregroundStyle(accent)
                 Text("CONVERSATION").font(.system(size: 9, weight: .semibold)).tracking(1)
                 Spacer()
-                if app.conversationBusy || (app.mode.isJobInterview && app.busy) {
+                if app.conversationBusy {
                     ProgressView().controlSize(.mini)
                     Button("Cancel") { app.cancelConversation(); app.cancelCoding() }
                 }
@@ -159,7 +152,7 @@ struct ConversationTipsView: View {
                         Text(error).font(.caption).foregroundStyle(Color(red: 0.8, green: 0.64, blue: 0.50)).textSelection(.enabled)
                     }
                     if app.conversationTips.isEmpty {
-                        Text(app.conversationBusy ? "Preparing the current answer…" : (app.mode.isJobInterview ? "\(app.mode.displayName) interview · no coding. Start Meeting audio to receive automatic answers, or dictate a question in Direct Ask above." : "Start audio to receive automatic answers. For a spoken one-off question, use Direct Ask above. Answers follow your selected template."))
+                        Text(app.conversationBusy ? "Preparing the current answer…" : "Start audio to receive automatic answers. For a spoken one-off question, use Direct Ask above. Answers follow your selected template.")
                             .font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     } else {
                         MarkdownAnswer(text: app.conversationTips, size: app.fontSize, spoken: true)
@@ -294,19 +287,7 @@ struct SettingsView: View {
                         Spacer()
                         Button("Restore template prompt") { app.resetSystemPrompt() }
                     }
-                    Text("Add a course, topic, answer format, or speaking style here. Blank prompts use the template default. Screen and transcript content are always treated as question data, and tools stay disabled.").font(.caption).foregroundStyle(.secondary)
-                }
-                if let profile = app.mode.jobProfile {
-                    Section(profile.contextTitle) {
-                        Text(profile.summary + " Answers stay spoken, with no code. This mode uses the curated profile below when personal context is enabled; saved About you text remains available to other modes.")
-                            .font(.caption).foregroundStyle(.secondary)
-                        DisclosureGroup("View job and candidate facts") {
-                            ScrollView {
-                                Text(profile.role + "\n\n" + profile.candidate)
-                                    .font(.system(size: 11)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
-                            }.frame(height: 160)
-                        }
-                    }
+                    Text("Add an interview topic, answer format, or speaking style here. Blank prompts use the template default. Screen and transcript content are always treated as question data, and tools stay disabled.").font(.caption).foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("Prompts", systemImage: "text.alignleft") }
             ReferenceSettingsView(app: app).tabItem { Label("Sources", systemImage: "books.vertical") }
@@ -318,7 +299,7 @@ struct SettingsView: View {
                         Button("Sign in with ChatGPT") { app.checkAuth(login: true) }
                         Button("Refresh status") { app.checkAuth() }
                     }.disabled(app.authBusy)
-                    Text("Uses the official Codex CLI and its saved login. Screenshots, questions, and context are sent to Codex when you request an answer.").font(.caption).foregroundStyle(.secondary)
+                    Text("Uses the official Codex CLI and its saved login. Questions, text extracted from screenshots, and enabled context are sent to Codex when you request an answer. Screenshot images stay on this Mac.").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("Answer models") {
                     Toggle("Request Codex Fast tier", isOn: $app.fastMode)
@@ -331,15 +312,16 @@ struct SettingsView: View {
                     }
                     TextField("Other tasks model", text: $app.conversationModel)
                     effortPicker("Other tasks effort", selection: $app.conversationEffort)
+                    TextField("ElevenLabs environment file (optional)", text: $app.environmentFile, prompt: Text("Path to your key file"))
+                    Text("For ElevenLabs or Codex rate-limit fallback, enter the path to your own file containing ELEVENLABS_API_KEY. Leave blank to skip setup. Adding a key does not switch providers.").font(.caption).foregroundStyle(.secondary)
                     if app.conversationProvider == .elevenLabs {
-                        TextField("Environment file", text: $app.environmentFile)
                         Button("Prepare conversation connection") { app.prepareConversation() }
                         Text("Uses your selected model and template through a private ElevenLabs text agent. Model availability depends on ElevenLabs. Reads ELEVENLABS_API_KEY from this file; the key is never bundled. Questions, experience, resume, and the coding solution are sent to ElevenLabs and the selected model provider. Audio stays on this Mac. Coding uses Codex with automatic ElevenLabs / GPT-6.1 Sol fallback on rate limits.").font(.caption).foregroundStyle(.secondary)
                     } else {
-                        Text("Default: gpt-5.6-sol / low for multiple choice, system design, and spoken answers through Codex.").font(.caption).foregroundStyle(.secondary)
+                        Text("Default: gpt-6-luna / low for system design and spoken answers through Codex.").font(.caption).foregroundStyle(.secondary)
                     }
-                    Text("Coding default: gpt-5.6-sol / medium. Capture and typed questions automatically fall back to ElevenLabs / GPT-6.1 Sol when Codex is rate-limited; the conversation provider applies to automatic audio and Direct Ask answers.").font(.caption).foregroundStyle(.secondary)
-                    Text("Independent requests keep tips available while coding is generating. The status shows request latency. Codex rate limits automatically use ElevenLabs / GPT-6.1 Sol, shown in the answer status. Other model errors remain visible.").font(.caption).foregroundStyle(.secondary)
+                    Text("Coding default: gpt-6-luna / medium. The conversation provider applies to automatic audio and Direct Ask answers.").font(.caption).foregroundStyle(.secondary)
+                    Text("Independent requests keep tips available while coding is generating. The status shows request latency. With an ElevenLabs key file configured, Codex rate limits trigger fallback to ElevenLabs / GPT-6.1 Sol, shown in the answer status. Other model errors remain visible.").font(.caption).foregroundStyle(.secondary)
                 }
                 Section("Coding") {
                     TextField("Coding language", text: $app.language)
@@ -348,7 +330,7 @@ struct SettingsView: View {
             }.formStyle(.grouped).tabItem { Label("Connection", systemImage: "person.crop.circle") }
             Form {
                 Section("Experience & personal context") {
-                    Text("Your role, projects, achievements, target job, and preferred speaking style. Add course readings and other references in Sources.").font(.caption).foregroundStyle(.secondary)
+                    Text("Your role, projects, achievements, target job, and preferred speaking style. Add supporting documents in Sources.").font(.caption).foregroundStyle(.secondary)
                     TextEditor(text: $app.context).frame(height: 130).font(.system(size: 12))
                         .accessibilityLabel("Experience and personal context")
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary))
@@ -359,7 +341,7 @@ struct SettingsView: View {
                         .accessibilityLabel("Resume text")
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary))
                     Text("\(app.resume.count) characters · first 48,000 included per request").font(.caption2).foregroundStyle(.secondary)
-                    Text("Both fields save automatically on this Mac. Sources → Include personal context and résumé controls whether they are sent for the selected template. This is off by default for course questions. Missing experience should never be invented.").font(.caption).foregroundStyle(.secondary)
+                    Text("Both fields save automatically on this Mac. Sources → Include personal context and résumé controls whether they are sent for the selected template. Missing experience should never be invented.").font(.caption).foregroundStyle(.secondary)
                 }
             }.formStyle(.grouped).tabItem { Label("About you", systemImage: "doc.text") }
             Form {

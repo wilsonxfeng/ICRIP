@@ -31,7 +31,7 @@ final class LatencyTests: XCTestCase {
                 let readQuestion = try await Task.detached { try ScreenText.read(image) }.value
                 let selection = try index.select(query: readQuestion, context: references)
                 let lookupSeconds = Date().timeIntervalSince(lookupStart)
-                let prompt = Prompt.make(mode: .humanities, language: "Python", context: "", question: "Answer the question in the image.", transcript: "", references: selection.context)
+                let prompt = Prompt.make(mode: .coding, language: "Python", context: "", question: "Answer the question in the image.", transcript: "", references: selection.context)
                 let client = CodexClient(serviceTier: tier)
                 let started = Date()
                 do {
@@ -46,7 +46,7 @@ final class LatencyTests: XCTestCase {
                     rows.append(["case": name, "model": model, "effort": effort, "tier_requested": tier ?? "default", "error": error.localizedDescription, "pass": false])
                     print("\(model)/\(effort): \(error.localizedDescription.suffix(220))"); fflush(stdout)
                 }
-                let output = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent(fastOnly ? "docs/cit-fast-validation.json" : "docs/cit-latency-benchmark.json")
+                let output = try benchmarkOutput(fastOnly ? "cit-fast-validation.json" : "cit-latency-benchmark.json")
                 try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys]).write(to: output)
             }
         }
@@ -60,7 +60,9 @@ final class LatencyTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let app = AppModel(defaults: defaults, screenshot: { image })
         defer { app.shutdown() }
-        app.mode = .ancientGreece
+        app.mode = .coding
+        app.references.sourceOnly = true
+        app.references.includePersonalContext = false
         app.addReference(title: "CLAS201 CiT", text: source)
         app.solve(capture: true)
         for _ in 0..<900 where app.busy { try await Task.sleep(nanoseconds: 100_000_000) }

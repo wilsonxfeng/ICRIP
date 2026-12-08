@@ -61,27 +61,6 @@ final class OverlayPanel: NSPanel {
                 model.conversationTips = (1...10).map { "**Talking point \($0):** Explain the invariant, then walk through an example before discussing tradeoffs." }.joined(separator: "\n\n")
             }
         }
-        if CommandLine.arguments.contains("--digital-extremes-preview") || CommandLine.arguments.contains("--governance-preview") {
-            model.mode = .digitalExtremes
-            model.conversationQuestion = "Tell us about your data quality experience. How did you document issues for review?"
-            model.conversationTips = "- **Situation:** At Social Dojo, I worked with transcripts and feedback.\n\n- **Task:** Check data quality before scoring analysis.\n\n- **Action:**\n  - Automated Python checks for missing session links and inconsistent timestamps.\n  - Documented flagged issues and correction steps in a review report.\n\n- **Result:** Issues were recorded for review before analysis."
-            model.status = "Purolator Governance preview · no microphone or model request"
-            model.conversationStatus = "Ready · Purolator Governance"
-        }
-        if CommandLine.arguments.contains("--ontario-health-preview") {
-            model.mode = .ontarioHealth
-            model.conversationQuestion = "How have you tested application changes and made defects easier to investigate?"
-            model.conversationTips = "- **Situation:** At Social Dojo, I worked on two practice modes.\n\n- **Task:** Check learning flows before release.\n\n- **Action:**\n  - Added TypeScript API checks and regression tests.\n  - Automated build and test checks with GitHub Actions.\n  - Documented Docker setup and log-based troubleshooting.\n\n- **Result:** The checks covered session creation, transcripts and feedback rendering."
-            model.status = "Ontario Health SWE preview · no microphone or model request"
-            model.conversationStatus = "Ready · Ontario Health SWE"
-        }
-        if CommandLine.arguments.contains("--cheriton-preview") {
-            model.mode = .cheritonITAssets
-            model.conversationQuestion = "What experience would help you validate inventory data and support users during the rollout?"
-            model.conversationTips = "- **Situation:** At Social Dojo, I worked across two practice modes.\n\n- **Task:** Reconcile records and document support steps.\n\n- **Action:**\n  - Used SQL checks and Power BI views for discrepancies.\n  - Linked three GLPI dependencies to ownership and Jira issues.\n  - Wrote Confluence walkthroughs and video tutorials.\n\n- **Result:** Checks flagged missing transcripts; guides covered three learning stages."
-            model.status = "Cheriton IT Assets preview · no microphone or model request"
-            model.conversationStatus = "Ready · Cheriton IT Assets"
-        }
         // Developer-only artifact rendering: paints our own view, never captures the desktop.
         if let index = CommandLine.arguments.firstIndex(of: "--render-preview"), CommandLine.arguments.count > index + 1 {
             let destination = CommandLine.arguments[index + 1]
@@ -124,10 +103,6 @@ final class OverlayPanel: NSPanel {
             let item = NSMenuItem(title: title, action: selector, keyEquivalent: ""); item.target = self; menu.addItem(item)
         }
         statusItem.menu = menu
-        // Hide the status bar item visually while keeping the menu and its actions available programmatically.
-        // Setting length to 0 and hiding the button removes the icon from the menu bar.
-        statusItem.length = 0
-        statusItem.button?.isHidden = true
     }
     @objc private func toggle() { if panel.isVisible { panel.orderOut(nil) } else { panel.orderFrontRegardless() } }
     private func fitWidth() {
@@ -139,8 +114,7 @@ final class OverlayPanel: NSPanel {
                                                fontSize: model.fontSize, available: screen.visibleFrame.width)
         let questionLines = max(1, Int(ceil(Double(model.conversationQuestion.count) / 62.0)))
         let answerLines = max(1, Int(ceil(Double(model.conversationTips.count) / 68.0)))
-        let baseHeight = model.mode.isJobInterview ? 420.0 : 620.0
-        let desiredHeight = baseHeight + Double(questionLines * 17) + Double(min(answerLines, 10) * 10)
+        let desiredHeight = 620.0 + Double(questionLines * 17) + Double(min(answerLines, 10) * 10)
         frame.size.height = min(bounds.height, max(520, desiredHeight))
         // Keep the user's top-left anchor fixed; automatic resizing grows down and right.
         frame.origin = NSPoint(x: topLeft.x, y: topLeft.y - frame.height)

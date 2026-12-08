@@ -139,8 +139,7 @@ public enum SpokenScriptLayout {
            !text.components(separatedBy: "\n").contains(where: { $0.hasPrefix("- ") || $0.hasPrefix("* ") }) {
             let blocks = text.components(separatedBy: "\n\n").filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
             if blocks.count > 1 {
-                let anchors = ["RZ Artistry", "React and Convex", "Stripe checkout", "owner feedback",
-                    "availability", "atomic", "validation", "authentication", "authorization",
+                let anchors = ["availability", "atomic", "validation", "authentication", "authorization",
                     "middleware", "controller", "transaction", "promise", "fetch", "testing", "performance"]
                 text = blocks.enumerated().map { index, block in
                     guard index > 0 else { return block }

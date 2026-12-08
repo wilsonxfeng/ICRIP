@@ -18,9 +18,9 @@ struct ReferenceSettingsView: View {
                 Picker("Template", selection: $app.mode) {
                     ForEach(AnswerMode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
                 }
-                Text("Add readings, lecture notes, manuals, or other reference material. Each template keeps its own sources and settings.").font(.caption).foregroundStyle(.secondary)
+                Text("Add role descriptions, project notes, technical documentation, or other interview reference material. Each template keeps its own sources and settings.").font(.caption).foregroundStyle(.secondary)
                 Toggle("Use only these sources", isOn: Binding(get: { app.references.sourceOnly }, set: { app.references.sourceOnly = $0 }))
-                Text(app.references.sourceOnly ? "Answers must cite supplied evidence. Missing or conflicting evidence should be reported without guessing an option." : "Sources take priority. Any added general knowledge must be labeled separately.").font(.caption).foregroundStyle(.secondary)
+                Text(app.references.sourceOnly ? "Answers must cite supplied evidence. If the evidence is missing or conflicting, the answer should say so." : "Sources take priority. Any added general knowledge must be labeled separately.").font(.caption).foregroundStyle(.secondary)
                 Toggle("Include personal context and résumé", isOn: Binding(get: { app.references.includePersonalContext }, set: { app.references.includePersonalContext = $0 }))
             }
             Section("Reference material") {
@@ -62,7 +62,7 @@ struct ReferenceSettingsView: View {
                         .overlay(RoundedRectangle(cornerRadius: 6).stroke(.quaternary))
                     }
                 } else {
-                    Text("No sources yet. Paste a reading or import a PDF, .txt, or .md file. Add titles, page numbers, or section headings so citations are easy to check.").font(.caption).foregroundStyle(.secondary)
+                    Text("No sources yet. Choose Add source or import a PDF, .txt, or .md file. Start with your own role description, project notes, or résumé excerpt. Use titles and section headings to make citations easier to check.").font(.caption).foregroundStyle(.secondary)
                 }
                 Text("\(app.references.characterCount.formatted()) / 5,000,000 characters · \(app.references.documents.count) sources · saved automatically").font(.caption2).foregroundStyle(.secondary)
                 if let message = app.references.validationMessage {

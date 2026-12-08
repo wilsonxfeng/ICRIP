@@ -145,13 +145,14 @@ final class CoreTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let coding = DeferredAnswerClient(); let conversation = DeferredAnswerClient()
         let app = AppModel(defaults: defaults, codingClient: coding, conversationClient: conversation)
+        app.codingModel = "gpt-5.6-terra"; app.conversationModel = "gpt-5.6-luna"
         app.context = "Backend engineer"; app.resume = "Built a compiler"
         app.question = "Explain this algorithm"
         app.solve(); app.suggest()
         for _ in 0..<100 where coding.pending == nil || conversation.pending == nil { await Task.yield() }
         XCTAssertTrue(app.busy); XCTAssertTrue(app.conversationBusy)
-        XCTAssertEqual(coding.model, "gpt-5.6-sol"); XCTAssertEqual(coding.effort, "medium")
-        XCTAssertEqual(conversation.model, "gpt-5.6-sol"); XCTAssertEqual(conversation.effort, "low")
+        XCTAssertEqual(coding.model, "gpt-5.6-terra"); XCTAssertEqual(coding.effort, "medium")
+        XCTAssertEqual(conversation.model, "gpt-5.6-luna"); XCTAssertEqual(conversation.effort, "low")
         XCTAssertTrue(conversation.prompt.contains("Built a compiler"))
         conversation.complete("Explain the invariant out loud.")
         for _ in 0..<100 where app.conversationBusy { await Task.yield() }
@@ -166,25 +167,34 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(defaults.string(forKey: "resume"), "Built a compiler")
     }
 
-    @MainActor func testModelUpgradePreservesProfileCustomSettingsAndCodexAccess() {
+    @MainActor func testFreshAndSavedModelSettings() {
         let suite = "icrip-model-settings-\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
+        let override = ProcessInfo.processInfo.environment["ICRIP_CODEX_MODEL"]?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let expectedDefault = override.isEmpty ? "gpt-6-luna" : override
+        let fresh = AppModel(defaults: defaults)
+        XCTAssertEqual(fresh.codingModel, expectedDefault)
+        XCTAssertEqual(fresh.conversationModel, expectedDefault)
+        XCTAssertEqual(fresh.conversationProvider, .codex)
+        XCTAssertEqual(fresh.context, "")
+        XCTAssertEqual(fresh.resume, "")
+
         defaults.set("gpt-5.6-terra", forKey: "codingModel")
-        defaults.set("medium", forKey: "codingEffort")
+        defaults.set("high", forKey: "codingEffort")
         defaults.set("gpt-5.6-luna", forKey: "conversationModel")
-        defaults.set("low", forKey: "conversationEffort")
+        defaults.set("medium", forKey: "conversationEffort")
+        defaults.set("ElevenLabs", forKey: "conversationProvider")
         defaults.set("Learned to measure user impact", forKey: "context")
         defaults.set("Project: Aurora", forKey: "resume")
-        let upgraded = AppModel(defaults: defaults)
-        XCTAssertEqual(upgraded.codingModel, "gpt-5.6-sol")
-        XCTAssertEqual(upgraded.codingEffort, "medium")
-        XCTAssertEqual(upgraded.conversationModel, "gpt-5.6-sol")
-        XCTAssertEqual(upgraded.conversationEffort, "low")
-        XCTAssertEqual(upgraded.context, "Learned to measure user impact")
-        XCTAssertEqual(upgraded.resume, "Project: Aurora")
-        upgraded.codingModel = "gpt-5.6-terra"
-        XCTAssertEqual(AppModel(defaults: defaults).codingModel, "gpt-5.6-terra", "Migration must not undo a later selection")
+        let restored = AppModel(defaults: defaults)
+        XCTAssertEqual(restored.codingModel, "gpt-5.6-terra")
+        XCTAssertEqual(restored.codingEffort, "high")
+        XCTAssertEqual(restored.conversationModel, "gpt-5.6-luna")
+        XCTAssertEqual(restored.conversationEffort, "medium")
+        XCTAssertEqual(restored.conversationProvider, .elevenLabs)
+        XCTAssertEqual(restored.context, "Learned to measure user impact")
+        XCTAssertEqual(restored.resume, "Project: Aurora")
 
         defaults.removePersistentDomain(forName: suite)
         defaults.set("custom-coding-model", forKey: "codingModel")
@@ -196,11 +206,11 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(custom.conversationModel, "custom-conversation-model")
 
         defaults.removePersistentDomain(forName: suite)
-        defaults.set("Codex", forKey: "conversationProvider")
-        defaults.set("gpt-5.6-luna", forKey: "conversationModel")
-        XCTAssertEqual(AppModel(defaults: defaults).conversationModel, "gpt-5.6-sol")
-        defaults.removeObject(forKey: "conversationModel")
-        XCTAssertEqual(AppModel(defaults: defaults).conversationModel, "gpt-5.6-sol")
+        defaults.set(" \n", forKey: "codingModel")
+        defaults.set("", forKey: "conversationModel")
+        let blank = AppModel(defaults: defaults)
+        XCTAssertEqual(blank.codingModel, expectedDefault)
+        XCTAssertEqual(blank.conversationModel, expectedDefault)
     }
 
     private func makeFixture(_ body: String) throws -> URL {

@@ -59,7 +59,9 @@ final class ReferenceSearchTests: XCTestCase {
         let image = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
         let client = ScreenshotRecordingClient()
         let app = AppModel(defaults: defaults, codingClient: client, screenshot: { image })
-        app.mode = .ancientGreece
+        app.mode = .systemDesign
+        app.references.sourceOnly = true
+        app.references.includePersonalContext = false
         app.addReference(title: "CiT", text: String(repeating: "Unrelated material about farming.\n", count: 7000) + "Lycurgus remodeled the theater of Dionysus.")
         app.solve(capture: true)
         for _ in 0..<4000 where app.busy { try await Task.sleep(nanoseconds: 5_000_000) }

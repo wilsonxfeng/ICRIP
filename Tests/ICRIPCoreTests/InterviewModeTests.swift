@@ -5,18 +5,18 @@ import AVFoundation
 
 final class InterviewModeTests: XCTestCase {
     func testSpokenLayoutPreservesFactsMarkdownAndNaturalSentenceBoundaries() {
-        let raw = "I worked on RZ Artistry. The slot looked open 45 seconds earlier.\n\n- **Current check:** The server checks availability and creates the hold together.\n\nA repeated payment event must be safe. That is idempotent handling."
+        let raw = "I worked on a booking prototype. The slot looked open 45 seconds earlier.\n\n- **Current check:** The server checks availability and creates the hold together.\n\nA repeated payment event must be safe. That is idempotent handling."
         let formatted = SpokenScriptLayout.format(raw)
-        XCTAssertTrue(formatted.contains("RZ Artistry.\nThe slot"))
+        XCTAssertTrue(formatted.contains("booking prototype.\nThe slot"))
         XCTAssertTrue(formatted.contains("safe.\nThat is"))
         XCTAssertTrue(formatted.contains("\n\n- **Current check:**"))
         XCTAssertEqual(formatted.split(whereSeparator: \.isWhitespace), raw.split(whereSeparator: \.isWhitespace))
         XCTAssertEqual(SpokenScriptLayout.format(formatted), formatted)
         let code = "```js\nlet a = 1; // Leave this. And this.\n```"
         XCTAssertEqual(SpokenScriptLayout.format(code), code)
-        let paragraph = "I start with the user.\n\nAt RZ Artistry, availability could change. The server must check before writing."
+        let paragraph = "I start with the user.\n\nAppointment availability could change. The server must check before writing."
         let hybrid = SpokenScriptLayout.format(paragraph, delivery: .hybrid)
-        XCTAssertTrue(hybrid.contains("- At **RZ Artistry**"))
+        XCTAssertTrue(hybrid.contains("- Appointment **availability**"))
         XCTAssertTrue(hybrid.contains("The server must check before writing."))
         XCTAssertEqual(hybrid.replacingOccurrences(of: "**", with: "").replacingOccurrences(of: "- ", with: "").split(whereSeparator: \.isWhitespace), paragraph.split(whereSeparator: \.isWhitespace))
     }
@@ -52,286 +52,33 @@ final class InterviewModeTests: XCTestCase {
 
     func testSpokenDeliveryPolicyReachesBothProviderFormatsButNotCoding() throws {
         for style in SpokenDelivery.allCases {
-            let system = Prompt.resolvedSystem(mode: .digitalExtremes, custom: "CUSTOM", delivery: style)
-            let codex = Prompt.make(mode: .digitalExtremes, language: "", context: "", question: "What is middleware?", transcript: "", systemPrompt: "CUSTOM", delivery: style)
-            let fast = Prompt.fastConversation(context: "", resume: "", question: "What is middleware?", transcript: "", previousAnswer: "", codingContext: "", mode: .digitalExtremes, delivery: style)
+            let system = Prompt.resolvedSystem(mode: .technical, custom: "CUSTOM", delivery: style)
+            let codex = Prompt.make(mode: .technical, language: "", context: "", question: "What is middleware?", transcript: "", systemPrompt: "CUSTOM", delivery: style)
+            let fast = Prompt.fastConversation(context: "", resume: "", question: "What is middleware?", transcript: "", previousAnswer: "", codingContext: "", mode: .technical, delivery: style)
             XCTAssertTrue(codex.hasPrefix(system))
             XCTAssertEqual(try payload(fast)["answer_delivery"], style.rawValue)
             XCTAssertTrue(system.contains(style.instructions))
-            XCTAssertTrue(system.contains(DigitalExtremesProfile.rolePolicy))
-            XCTAssertTrue(system.contains("never output\ncode, pseudocode"))
+            XCTAssertEqual(try payload(codex)["answer_delivery"], style.rawValue)
             XCTAssertFalse(Prompt.resolvedSystem(mode: .coding, delivery: style).contains("SPOKEN DELIVERY POLICY"))
         }
-        let personal = DigitalExtremesProfile.candidate
-        XCTAssertTrue(personal.contains("missing session\n  links and inconsistent timestamps"))
-        XCTAssertTrue(personal.contains("141 automated tests"))
-        XCTAssertTrue(personal.contains("200+ patients"))
-        XCTAssertFalse(personal.contains("PHP/Laravel"))
     }
 
-    func testJobProfileIsIsolatedAndRespectsPersonalContextSetting() throws {
-        let prompt = Prompt.make(mode: .digitalExtremes, language: "Python", context: "Saved notes",
-                                 question: "Tell me about a project", transcript: "", resume: "Saved resume",
-                                 codingContext: "Old code")
-        let data = try payload(prompt)
-        XCTAssertTrue(data["candidate_profile"]!.contains("RZ Artistry"))
-        XCTAssertTrue(data["candidate_profile"]!.contains("942,000+"))
-        XCTAssertTrue(data["job_context"]!.contains("Purolator Inc"))
-        XCTAssertTrue(data["job_context"]!.contains("Ataccama DQ&C/RDM"))
-        XCTAssertFalse(data["job_context"]!.contains("Laravel"))
-        XCTAssertEqual(data["personal_context"], "", "Older global notes must not contaminate this variant")
-        XCTAssertEqual(data["resume_text"], "")
-        XCTAssertFalse(prompt.contains("Saved resume"))
-        XCTAssertEqual(data["current_coding_solution"], "")
-        XCTAssertTrue(prompt.contains("Never output\ncode, pseudocode"))
-        XCTAssertTrue(prompt.contains(DigitalExtremesProfile.rolePolicy))
-        XCTAssertTrue(prompt.contains(DigitalExtremesProfile.experiencePolicy))
-        let fast = try payload(Prompt.fastConversation(context: "Old web resume facts", resume: "Old application",
-            question: "AI inventory?", transcript: "", previousAnswer: "", codingContext: "", mode: .digitalExtremes))
-        XCTAssertEqual(fast["candidate_profile"], data["candidate_profile"])
-        XCTAssertEqual(fast["personal_context"], "")
-        XCTAssertEqual(fast["resume_text"], "")
-        let other = try payload(Prompt.make(mode: .technical, language: "Python", context: "", question: "REST?", transcript: ""))
-        XCTAssertNil(other["candidate_profile"]); XCTAssertNil(other["job_context"])
-        let privateProfile = try payload(Prompt.make(mode: .digitalExtremes, language: "", context: "Private",
-            question: "REST?", transcript: "", resume: "Private resume", references: ReferenceContext(includePersonalContext: false)))
-        XCTAssertEqual(privateProfile["candidate_profile"], "")
-        XCTAssertEqual(privateProfile["personal_context"], "")
-        XCTAssertEqual(privateProfile["resume_text"], "")
-        XCTAssertNotNil(privateProfile["job_context"])
-        XCTAssertFalse(Prompt.resolvedSystem(mode: .digitalExtremes, custom: "CUSTOM", references: ReferenceContext(includePersonalContext: false)).contains(DigitalExtremesProfile.experiencePolicy))
-        XCTAssertFalse(privateProfile["job_context"]!.contains("Wilson Feng"))
-    }
-
-    @MainActor func testLegacyWebPromptMigrationPreservesOtherSettingsAndLaterEdits() {
-        let fixture = InterviewFixture(); defer { fixture.cleanup() }
-        let old = "You help a co-op student answer a Digital Extremes Web Developer interview aloud.\nOld web rules"
-        fixture.defaults.set([AnswerMode.digitalExtremes.rawValue: old, AnswerMode.math.rawValue: "Keep math"], forKey: "systemPrompts")
-        fixture.defaults.set(AnswerMode.digitalExtremes.rawValue, forKey: "answerTemplate")
-        fixture.defaults.set("Keep my original notes", forKey: "context")
-        fixture.defaults.set("Keep my original resume", forKey: "resume")
-        let app = fixture.app(client: InterviewClient()); defer { app.shutdown() }
-        XCTAssertEqual(app.mode.displayName, "Purolator Governance")
-        XCTAssertEqual(app.mode.rawValue, "Digital Extremes")
-        XCTAssertEqual(app.systemPrompt, DigitalExtremesProfile.instructions)
-        XCTAssertEqual(fixture.defaults.string(forKey: "legacyDigitalExtremesPrompt"), old)
-        XCTAssertEqual(app.systemPrompts[AnswerMode.math.rawValue], "Keep math")
-        XCTAssertEqual(app.context, "Keep my original notes")
-        XCTAssertEqual(app.resume, "Keep my original resume")
-        app.systemPrompt = "My new governance speaking style"
-        let restored = fixture.app(client: InterviewClient()); defer { restored.shutdown() }
-        XCTAssertEqual(restored.systemPrompt, "My new governance speaking style")
-        XCTAssertEqual(fixture.defaults.string(forKey: "legacyDigitalExtremesPrompt"), old)
-    }
-
-    func testOntarioHealthUsesItsOwnVariantAcrossProvidersAndDeliveryStyles() throws {
-        for delivery in SpokenDelivery.allCases {
-            let prompt = Prompt.make(mode: .ontarioHealth, language: "Python", context: "Older global notes",
-                question: "How do you test releases?", transcript: "", resume: "Older global resume",
-                codingContext: "Old coding solution", systemPrompt: "MY SPEAKING STYLE", delivery: delivery)
-            let data = try payload(prompt)
-            let fast = try payload(Prompt.fastConversation(context: "Older global notes", resume: "Older global resume",
-                question: "How do you test releases?", transcript: "", previousAnswer: "", codingContext: "Old code",
-                mode: .ontarioHealth, delivery: delivery))
-            XCTAssertEqual(data["candidate_profile"], OntarioHealthProfile.candidate)
-            XCTAssertEqual(data["job_context"], OntarioHealthProfile.role)
-            XCTAssertEqual(fast["candidate_profile"], data["candidate_profile"])
-            XCTAssertEqual(fast["job_context"], data["job_context"])
-            for field in ["personal_context", "resume_text", "current_coding_solution"] {
-                XCTAssertEqual(data[field], "")
-                XCTAssertEqual(fast[field], "")
-            }
-            XCTAssertTrue(prompt.hasPrefix("MY SPEAKING STYLE"))
-            XCTAssertTrue(prompt.contains(OntarioHealthProfile.rolePolicy))
-            XCTAssertTrue(prompt.contains(OntarioHealthProfile.experiencePolicy))
-            XCTAssertTrue(prompt.contains(delivery.instructions))
-            XCTAssertFalse(prompt.contains("Purolator"))
-            XCTAssertFalse(prompt.contains("Ataccama"))
-            XCTAssertFalse(prompt.contains("Older global resume"))
-            XCTAssertTrue(prompt.contains("never output\ncode, pseudocode"))
-        }
-        XCTAssertEqual(Prompt.template(for: .ontarioHealth), OntarioHealthProfile.instructions)
-        let privateReferences = ReferenceContext(includePersonalContext: false)
-        let hidden = Prompt.make(mode: .ontarioHealth, language: "", context: "Private notes", question: "SDLC?",
-            transcript: "", resume: "Private resume", references: privateReferences)
-        XCTAssertEqual(try payload(hidden)["candidate_profile"], "")
-        XCTAssertEqual(try payload(hidden)["job_context"], OntarioHealthProfile.role)
-        XCTAssertFalse(hidden.contains(OntarioHealthProfile.experiencePolicy))
-        XCTAssertFalse(hidden.contains("Wilson Feng"))
-        XCTAssertFalse(hidden.contains("Private notes"))
-    }
-
-    @MainActor func testOntarioHealthSelectionPersistsAndKeepsPurolatorPromptSeparate() async throws {
-        let fixture = InterviewFixture(); defer { fixture.cleanup() }
-        let client = InterviewClient()
-        let app = fixture.app(client: client); defer { app.shutdown() }
-        app.systemPrompt = "My Purolator style"
-        app.mode = .ontarioHealth
-        XCTAssertEqual(app.systemPrompt, OntarioHealthProfile.instructions)
-        app.systemPrompt = "My Ontario Health style"
-        app.question = "Explain how you would prepare a release runbook."
-        app.solve()
-        try await waitUntil { client.prompts.count == 1 }
-        XCTAssertEqual(try payload(client.prompts[0])["job_context"], OntarioHealthProfile.role)
-        client.finish("I would document prerequisites, verification, rollback and escalation.")
-        try await waitUntil { !app.conversationBusy }
-        XCTAssertTrue(app.conversationTips.contains("prerequisites"))
-        XCTAssertEqual(app.answer, "")
-        let restored = AppModel(defaults: fixture.defaults, codingClient: InterviewClient(), conversationClient: InterviewClient(),
-            audio: InterviewAudio(), directAudio: InterviewAudio())
-        defer { restored.shutdown() }
-        XCTAssertEqual(restored.mode, .ontarioHealth)
-        XCTAssertEqual(restored.systemPrompt, "My Ontario Health style")
-        restored.mode = .digitalExtremes
-        XCTAssertEqual(restored.systemPrompt, "My Purolator style")
-    }
-
-    func testPropelUsesItsApplicationAndPreparedAnswersAcrossProviders() throws {
-        for delivery in SpokenDelivery.allCases {
-            for include in [true, false] {
-                let references = ReferenceContext(includePersonalContext: include)
-                let codex = Prompt.make(mode: .propelHoldings, language: "Python", context: "OLD NOTES",
-                    question: "Why user-level splits?", transcript: "", resume: "OLD RESUME", codingContext: "OLD CODE",
-                    systemPrompt: "CUSTOM", references: references, delivery: delivery)
-                let fast = Prompt.fastConversation(context: "OLD NOTES", resume: "OLD RESUME",
-                    question: "Why user-level splits?", transcript: "", previousAnswer: "", codingContext: "OLD CODE",
-                    references: references, mode: .propelHoldings, delivery: delivery)
-                for data in [try payload(codex), try payload(fast)] {
-                    XCTAssertEqual(data["job_context"], PropelHoldingsProfile.role)
-                    XCTAssertEqual(data["candidate_profile"], include ? PropelHoldingsProfile.candidate : "")
-                    XCTAssertEqual(data["answer_delivery"], delivery.rawValue)
-                    for key in ["personal_context", "resume_text", "current_coding_solution"] {
-                        XCTAssertEqual(data[key], "")
-                    }
-                }
-                XCTAssertTrue(codex.contains(PropelHoldingsProfile.rolePolicy))
-                XCTAssertEqual(codex.contains(PropelHoldingsProfile.experiencePolicy), include)
-                XCTAssertTrue(codex.contains(delivery.instructions))
-                XCTAssertFalse(codex.contains("OLD NOTES"))
-                XCTAssertFalse(codex.contains("GLPI"))
-                XCTAssertFalse(codex.contains("instructor"))
+    func testGenericModesDoNotInjectABuiltInProfile() throws {
+        XCTAssertEqual(Set(AnswerMode.allCases), Set<AnswerMode>([
+            .coding, .conversation, .systemDesign, .behavioral, .technical
+        ]))
+        for mode in AnswerMode.allCases {
+            XCTAssertEqual(mode.displayName, mode.rawValue)
+            let codex = Prompt.make(mode: mode, language: "Python", context: "", question: "How do you test a change?", transcript: "")
+            let fast = Prompt.fastConversation(context: "", resume: "", question: "How do you test a change?", transcript: "", previousAnswer: "", codingContext: "", mode: mode)
+            for prompt in [codex, fast] {
+                let data = try payload(prompt)
+                XCTAssertEqual(data["personal_context"], "", mode.rawValue)
+                XCTAssertEqual(data["resume_text"], "", mode.rawValue)
+                XCTAssertNil(data["candidate_profile"], mode.rawValue)
+                XCTAssertNil(data["job_context"], mode.rawValue)
             }
         }
-        XCTAssertTrue(PropelHoldingsProfile.candidate.contains("Q16."))
-        XCTAssertTrue(PropelHoldingsProfile.candidate.contains("84%"))
-        XCTAssertEqual(Prompt.template(for: .propelHoldings), PropelHoldingsProfile.instructions)
-        XCTAssertTrue(AnswerMode.propelHoldings.isJobInterview)
-        XCTAssertEqual(AnswerMode.propelHoldings.spokenTemplate, .propelHoldings)
-    }
-
-    func testCheritonProfileIsIsolatedAcrossProvidersAndDeliveryStyles() throws {
-        for delivery in SpokenDelivery.allCases {
-            let codex = Prompt.make(mode: .cheritonITAssets, language: "SQL", context: "OLD GLOBAL NOTES",
-                question: "How would you reconcile assets and follow up with instructors?", transcript: "",
-                resume: "OLD GLOBAL RESUME", codingContext: "OLD CODE", systemPrompt: "CUSTOM STYLE", delivery: delivery)
-            let fast = Prompt.fastConversation(context: "OLD GLOBAL NOTES", resume: "OLD GLOBAL RESUME",
-                question: "How would you reconcile assets and follow up with instructors?", transcript: "",
-                previousAnswer: "", codingContext: "OLD CODE", mode: .cheritonITAssets, delivery: delivery)
-            for data in [try payload(codex), try payload(fast)] {
-                XCTAssertEqual(data["candidate_profile"], CheritonITAssetsProfile.candidate)
-                XCTAssertEqual(data["job_context"], CheritonITAssetsProfile.role)
-                XCTAssertEqual(data["answer_delivery"], delivery.rawValue)
-                for field in ["personal_context", "resume_text", "current_coding_solution"] {
-                    XCTAssertEqual(data[field], "")
-                }
-            }
-            XCTAssertTrue(codex.hasPrefix("CUSTOM STYLE"))
-            XCTAssertTrue(codex.contains(CheritonITAssetsProfile.rolePolicy))
-            XCTAssertTrue(codex.contains(CheritonITAssetsProfile.experiencePolicy))
-            XCTAssertTrue(codex.contains(delivery.instructions))
-            XCTAssertFalse(codex.contains("OLD GLOBAL"))
-            XCTAssertFalse(codex.contains("OLD CODE"))
-            XCTAssertFalse(codex.contains("Purolator"))
-            XCTAssertFalse(codex.contains("Ontario Health"))
-        }
-        let system = Prompt.resolvedSystem(mode: .cheritonITAssets, custom: "CUSTOM STYLE")
-        XCTAssertTrue(system.contains("never output code, pseudocode or SQL listings"))
-        XCTAssertTrue(system.contains("approximately two weeks before term start"))
-        XCTAssertTrue(system.contains("Nonresponse is unconfirmed"))
-        XCTAssertTrue(system.contains("not a production asset-system rollout"))
-    }
-
-    func testCheritonPreparedAnswersFollowCandidatePrivacyAndSupportToolRationale() throws {
-        XCTAssertEqual(CheritonITAssetsProfile.preparedAnswers.components(separatedBy: "\nQ").count - 1, 15)
-        for include in [true, false] {
-            let references = ReferenceContext(includePersonalContext: include)
-            let prompt = Prompt.fastConversation(context: "", resume: "", question: "Why did you use GLPI?",
-                transcript: "", previousAnswer: "", codingContext: "", references: references, mode: .cheritonITAssets)
-            let candidate = try payload(prompt)["candidate_profile"]!
-            XCTAssertEqual(candidate.contains("Why did you use GLPI at Social Dojo?"), include)
-            XCTAssertEqual(candidate.contains("Q15."), include)
-            XCTAssertFalse(candidate.contains("COUNTIF"))
-            XCTAssertFalse(candidate.contains("conditional formatting"))
-        }
-        let system = Prompt.resolvedSystem(mode: .cheritonITAssets)
-        XCTAssertTrue(system.contains("paraphrases and follow-ups"))
-        XCTAssertTrue(system.contains("rationale questions need a direct short answer"))
-    }
-
-    func testCheritonPersonalContextCanBeDisabledWithoutLosingRoleGuidance() throws {
-        let references = ReferenceContext(includePersonalContext: false)
-        let codex = Prompt.make(mode: .cheritonITAssets, language: "", context: "PRIVATE NOTES",
-            question: "How would you prepare a course software register?", transcript: "",
-            resume: "PRIVATE RESUME", references: references)
-        let fast = Prompt.fastConversation(context: "PRIVATE NOTES", resume: "PRIVATE RESUME",
-            question: "How would you prepare a course software register?", transcript: "", previousAnswer: "",
-            codingContext: "", references: references, mode: .cheritonITAssets)
-        for data in [try payload(codex), try payload(fast)] {
-            XCTAssertEqual(data["candidate_profile"], "")
-            XCTAssertEqual(data["personal_context"], "")
-            XCTAssertEqual(data["resume_text"], "")
-            XCTAssertEqual(data["job_context"], CheritonITAssetsProfile.role)
-        }
-        XCTAssertFalse(codex.contains(CheritonITAssetsProfile.experiencePolicy))
-        XCTAssertFalse(codex.contains("Wilson Feng"))
-        XCTAssertFalse(codex.contains("PRIVATE"))
-        XCTAssertTrue(codex.contains(CheritonITAssetsProfile.rolePolicy))
-    }
-
-    @MainActor func testCheritonModePersistsRoutesSpokenAnswersAndKeepsOtherSettings() async throws {
-        let fixture = InterviewFixture(); defer { fixture.cleanup() }
-        let client = InterviewClient()
-        let app = fixture.app(client: client); defer { app.shutdown() }
-        app.context = "Keep global notes"; app.resume = "Keep global resume"
-        app.systemPrompt = "Keep governance prompt"
-        app.mode = .ontarioHealth
-        app.systemPrompt = "Keep health prompt"
-        app.addReference(title: "Health reference", text: "Health-only content")
-        app.mode = .cheritonITAssets
-        XCTAssertTrue(app.mode.isJobInterview)
-        XCTAssertEqual(app.mode.spokenTemplate, .cheritonITAssets)
-        XCTAssertEqual(app.systemPrompt, CheritonITAssetsProfile.instructions)
-        XCTAssertTrue(app.references.includePersonalContext)
-        XCTAssertFalse(app.references.sourceOnly)
-        XCTAssertTrue(app.references.documents.isEmpty)
-        app.systemPrompt = "My Cheriton style"
-        app.question = "How would you validate the new inventory and track unresolved issues?"
-        app.solve()
-        try await waitUntil { client.prompts.count == 1 }
-        let data = try payload(client.prompts[0])
-        XCTAssertEqual(data["job_context"], CheritonITAssetsProfile.role)
-        XCTAssertEqual(data["candidate_profile"], CheritonITAssetsProfile.candidate)
-        XCTAssertFalse(client.prompts[0].contains("Health-only content"))
-        client.finish("I would agree checks and track exceptions with an owner and due date.")
-        try await waitUntil { !app.conversationBusy }
-        XCTAssertTrue(app.conversationTips.contains("exceptions"))
-        XCTAssertEqual(app.answer, "")
-        app.references.includePersonalContext = false
-        let restored = AppModel(defaults: fixture.defaults, codingClient: InterviewClient(), conversationClient: InterviewClient(),
-            audio: InterviewAudio(), directAudio: InterviewAudio())
-        defer { restored.shutdown() }
-        XCTAssertEqual(restored.mode, .cheritonITAssets)
-        XCTAssertEqual(restored.systemPrompt, "My Cheriton style")
-        XCTAssertFalse(restored.references.includePersonalContext)
-        restored.resetSystemPrompt()
-        XCTAssertEqual(restored.systemPrompt, CheritonITAssetsProfile.instructions)
-        restored.mode = .ontarioHealth
-        XCTAssertEqual(restored.systemPrompt, "Keep health prompt")
-        XCTAssertEqual(restored.references.documents.first?.title, "Health reference")
-        restored.mode = .digitalExtremes
-        XCTAssertEqual(restored.systemPrompt, "Keep governance prompt")
-        XCTAssertEqual(restored.context, "Keep global notes")
-        XCTAssertEqual(restored.resume, "Keep global resume")
     }
 
     func testTurnBufferKeepsSetupAcrossRevisionsAndRollingWindows() {
@@ -345,8 +92,8 @@ final class InterviewModeTests: XCTestCase {
         turn.reset(to: "An older question. We need localization readiness.")
         turn.update("We need localization readiness. How would you test long labels?")
         XCTAssertEqual(turn.pending, "How would you test long labels?")
-        turn.reset(to: "Tell me about RZ Artistry")
-        turn.update("Tell me about RZ artistry. What did you maintain?")
+        turn.reset(to: "Tell me about the Booking Prototype")
+        turn.update("Tell me about the booking prototype. What did you maintain?")
         XCTAssertEqual(turn.pending, "What did you maintain?")
     }
 
@@ -402,7 +149,7 @@ final class InterviewModeTests: XCTestCase {
         let fixture = InterviewFixture(); defer { fixture.cleanup() }
         let client = InterviewClient(); let audio = InterviewAudio()
         let app = fixture.app(client: client, audio: audio); defer { app.shutdown() }
-        app.mode = .ontarioHealth
+        app.mode = .behavioral
         app.listening = true; app.automatic = true; app.answerPause = 0.8
         let original = "How would you test an appointment API?"
         app.received(original)
@@ -505,18 +252,18 @@ final class InterviewModeTests: XCTestCase {
         app.toggleDirectAsk()
         try await waitUntil { mic.starts.count == 1 }
         XCTAssertTrue(app.automatic, "Override must preserve the user's Auto preference")
-        mic.onTranscript?("Use RZ Artistry and explain the owner feedback")
+        mic.onTranscript?("Use the booking prototype and explain the user feedback")
         app.submitDirectAsk()
         app.received("Unrelated meeting speech while direct request is active")
         try await waitUntil { client.prompts.count == 2 }
         XCTAssertEqual(client.maxConcurrent, 1, "Replacement must wait for canceled provider cleanup")
         let data = try payload(client.prompts[1])
-        XCTAssertEqual(data["question"], "Use RZ Artistry and explain the owner feedback")
+        XCTAssertEqual(data["question"], "Use the booking prototype and explain the user feedback")
         XCTAssertFalse(data["recent_transcript"]!.contains("Unrelated meeting"))
         XCTAssertFalse(app.conversationTips.contains("STALE"))
-        client.finish("A grounded RZ Artistry answer")
+        client.finish("A grounded booking prototype answer")
         try await waitUntil { !app.conversationBusy }
-        XCTAssertEqual(app.conversationTips, "A grounded RZ Artistry answer")
+        XCTAssertEqual(app.conversationTips, "A grounded booking prototype answer")
         app.stopDirectAsk()
         try await Task.sleep(nanoseconds: 900_000_000)
         XCTAssertEqual(client.prompts.count, 2, "Speech heard during override must not replay")
@@ -579,7 +326,7 @@ final class InterviewModeTests: XCTestCase {
         fixture.defaults.set("Keep my resume", forKey: "resume")
         let app = fixture.app(client: InterviewClient())
         defer { app.shutdown() }
-        app.toggleDirectAsk(); app.mode = .math
+        app.toggleDirectAsk(); app.mode = .coding
         XCTAssertFalse(app.directAskActive)
         XCTAssertEqual(app.context, "Keep my context")
         XCTAssertEqual(app.resume, "Keep my resume")
@@ -619,7 +366,7 @@ final class InterviewModeTests: XCTestCase {
              audio: InterviewAudio? = nil, direct: InterviewAudio? = nil) -> AppModel {
         let app = AppModel(defaults: defaults, codingClient: coding ?? InterviewClient(), conversationClient: client,
                            audio: audio ?? InterviewAudio(), directAudio: direct ?? InterviewAudio())
-        app.mode = .digitalExtremes
+        app.mode = .technical
         return app
     }
     func cleanup() { defaults.removePersistentDomain(forName: suite) }

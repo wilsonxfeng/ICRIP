@@ -41,7 +41,7 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         Task { await referenceSearch.prepare(documents: documents) }
     }
     var references: ReferenceContext {
-        get { referenceSettings[mode.rawValue] ?? ReferenceContext(sourceOnly: mode.isCourse, includePersonalContext: !mode.isCourse) }
+        get { referenceSettings[mode.rawValue] ?? ReferenceContext() }
         set { referenceSettings[mode.rawValue] = newValue }
     }
     func addReference(title: String, text: String) {
@@ -126,6 +126,8 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
     private let defaults: UserDefaults
     private let codex: any AnswerGenerating
     private let conversationCodex: any AnswerGenerating
+    private let codingFallback: RateLimitFallbackClient?
+    private let conversationFallback: RateLimitFallbackClient?
     private let codingElevenLabs: ElevenLabsClient
     private let elevenLabs: ElevenLabsClient
     private let authentication = CodexClient()
@@ -165,8 +167,6 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
     init(defaults: UserDefaults = .standard, codingClient: (any AnswerGenerating)? = nil,
          conversationClient: (any AnswerGenerating)? = nil, screenshot: (() async throws -> Data)? = nil,
          audio: (any AudioCapturing)? = nil, directAudio: (any AudioCapturing)? = nil) {
-        Self.migrateModelDefaults(defaults)
-        Self.migrateGovernancePrompt(defaults)
         self.defaults = defaults
         self.audio = audio ?? AudioService()
         self.directAudio = directAudio ?? AudioService()
@@ -183,19 +183,22 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         conversationBackup.responseTimeout = 45
         codingElevenLabs = codingBackup
         elevenLabs = conversationBackup
-        codex = codingClient ?? RateLimitFallbackClient(primary: CodexClient(), fallback: codingBackup)
-        conversationCodex = conversationClient ?? RateLimitFallbackClient(primary: CodexClient(), fallback: conversationBackup)
+        let codingPrimary = codingClient ?? CodexClient()
+        let conversationPrimary = conversationClient ?? CodexClient()
+        codex = codingPrimary
+        conversationCodex = conversationPrimary
+        codingFallback = codingClient == nil ? RateLimitFallbackClient(primary: codingPrimary, fallback: codingBackup) : nil
+        conversationFallback = conversationClient == nil ? RateLimitFallbackClient(primary: conversationPrimary, fallback: conversationBackup) : nil
         context = defaults.string(forKey: "context") ?? ""
         resume = defaults.string(forKey: "resume") ?? ""
         language = defaults.string(forKey: "language") ?? "Python"
         codexPath = defaults.string(forKey: "codexPath") ?? CodexClient.discover()
         fastMode = defaults.object(forKey: "fastMode") as? Bool ?? true
-        codingModel = defaults.string(forKey: "codingModel") ?? "gpt-5.6-sol"
-        conversationModel = defaults.string(forKey: "conversationModel") ?? "gpt-5.6-sol"
+        codingModel = Self.resolvedModel(defaults.string(forKey: "codingModel"))
+        conversationModel = Self.resolvedModel(defaults.string(forKey: "conversationModel"))
         codingEffort = defaults.string(forKey: "codingEffort") ?? "medium"
         conversationEffort = defaults.string(forKey: "conversationEffort") ?? "low"
-        let selectedEnvironmentFile = defaults.string(forKey: "environmentFile") ?? EnvironmentFile.discover()
-        environmentFile = selectedEnvironmentFile
+        environmentFile = defaults.string(forKey: "environmentFile") ?? ""
         conversationProvider = conversationClient != nil ? .codex :
             defaults.string(forKey: "conversationProvider").flatMap(ConversationProvider.init(rawValue:)) ?? .codex
         autoWidth = defaults.object(forKey: "autoWidth") as? Bool ?? true
@@ -221,29 +224,17 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         prepareSources()
     }
 
-    private static func migrateGovernancePrompt(_ defaults: UserDefaults) {
-        var prompts = defaults.dictionary(forKey: "systemPrompts") as? [String: String] ?? [:]
-        let key = AnswerMode.digitalExtremes.rawValue
-        guard let old = prompts[key],
-              old.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("You help a co-op student answer a Digital Extremes Web Developer interview aloud.") else { return }
-        if defaults.string(forKey: "legacyDigitalExtremesPrompt") == nil {
-            defaults.set(old, forKey: "legacyDigitalExtremesPrompt")
-        }
-        prompts.removeValue(forKey: key)
-        defaults.set(prompts, forKey: "systemPrompts")
+    private static func nonblank(_ value: String?) -> String? {
+        guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else { return nil }
+        return trimmed
     }
 
-    private static func migrateModelDefaults(_ defaults: UserDefaults) {
-        guard !defaults.bool(forKey: "modelDefaults040") else { return }
-        let shipped = ["gpt-5.6-terra", "gpt-5.6-luna", "gpt-6-luna", "gpt-6.1-sol"]
-        for key in ["codingModel", "conversationModel"] {
-            if let value = defaults.string(forKey: key), shipped.contains(value) {
-                defaults.set("gpt-5.6-sol", forKey: key)
-            }
-        }
-        // Use Codex for the new default; ElevenLabs remains an explicit opt-in.
-        defaults.set(ConversationProvider.codex.rawValue, forKey: "conversationProvider")
-        defaults.set(true, forKey: "modelDefaults040")
+    private static func resolvedModel(_ value: String?) -> String {
+        nonblank(value) ?? nonblank(ProcessInfo.processInfo.environment["ICRIP_CODEX_MODEL"]) ?? "gpt-6-luna"
+    }
+
+    private var resolvedEnvironmentFile: String {
+        Self.nonblank(environmentFile) ?? ""
     }
 
     func checkAuth(login: Bool = false) {
@@ -276,12 +267,13 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         let selectedPrompt = customPrompt(for: selectedMode)
         let delivery = spokenDelivery
         let path = codexPath
-        let selectedModel = selectedMode.usesCodingModel ? codingModel : conversationModel
+        let selectedModel = Self.resolvedModel(selectedMode.usesCodingModel ? codingModel : conversationModel)
         let effort = selectedMode.usesCodingModel ? codingEffort : conversationEffort
+        let codex: any AnswerGenerating = resolvedEnvironmentFile.isEmpty ? self.codex : (codingFallback ?? self.codex)
         if let client = codex as? CodexClient { client.serviceTier = fastMode ? "fast" : nil }
         if let client = codex as? RateLimitFallbackClient {
             client.serviceTier = fastMode ? "fast" : nil
-            client.fallbackExecutable = environmentFile
+            client.fallbackExecutable = resolvedEnvironmentFile
             codingElevenLabs.systemPrompt = Prompt.resolvedSystem(mode: selectedMode, custom: selectedPrompt, references: savedReferences, delivery: delivery)
             client.onFallback = { [weak self] in self?.status = "Codex rate-limited · answering with ElevenLabs · GPT-6.1 Sol…" }
         }
@@ -327,11 +319,7 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
                 let text = try await codex.answer(executable: path, prompt: prompt, image: nil, model: selectedModel, effort: effort)
                 try Task.checkCancellation()
                 guard requestID == id else { return }
-                if selectedMode.isJobInterview {
-                    conversationQuestion = currentProblem
-                    conversationTips = SpokenScriptLayout.format(text, delivery: delivery); completedTips = text
-                    conversationStatus = "Screen question answered · \(selectedMode.displayName)"
-                } else { answer = text }
+                answer = text
                 performanceDetails = String(format: "Capture %.2fs · OCR/search %.2fs · model %.2fs · %d of %d source characters sent", captureSeconds, lookupSeconds, Date().timeIntervalSince(modelStart), selection.sentCharacters, selection.totalCharacters)
                 status = String(format: "%@ · %.1fs · %@", capture ? "Screen answer" : "Answer ready",
                                 Date().timeIntervalSince(started), (codex as? RateLimitFallbackClient)?.usedFallback == true ? "ElevenLabs · GPT-6.1 Sol" : selectedModel)
@@ -362,9 +350,6 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
             if direct { directAskStatus = "Couldn’t answer · review your source settings" }
             return
         }
-        if mode.isJobInterview {
-            cancelCoding(); requestID = UUID(); busy = false
-        }
         conversationQuestion = asked
         conversationLatestSpeech = latestSpeech.isEmpty ? asked : latestSpeech
         let id = UUID(); conversationID = id
@@ -380,22 +365,23 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         let selectedSystem = Prompt.resolvedSystem(mode: template, custom: customPrompt(for: template), references: references, delivery: delivery)
         let fast = conversationProvider == .elevenLabs
         elevenLabs.systemPrompt = selectedSystem
-        conversationStatus = "Thinking · \(conversationProvider.rawValue) · \(conversationModel)"
+        let selectedModel = Self.resolvedModel(conversationModel)
+        conversationStatus = "Thinking · \(conversationProvider.rawValue) · \(selectedModel)"
         let savedReferences = references; let savedContext = context; let savedResume = resume
-        let screenText = direct || template.isJobInterview ? "" : lastScreenText
-        let code = !direct && !template.isJobInterview && references.includePersonalContext ? "Problem: \(currentProblem)\n\(answer)" : ""
+        let screenText = direct ? "" : lastScreenText
+        let code = !direct && references.includePersonalContext ? "Problem: \(currentProblem)\n\(answer)" : ""
         let selectedPrompt = customPrompt(for: template); let selectedLanguage = language
         let capturedQuestion = asked + (screenText.isEmpty ? "" : "\nScreen text extracted locally with OCR:\n" + screenText)
         let searchQuestion = asked + "\n" + screenText + "\n" + String(speech.suffix(template.transcriptLimit))
-        let path = fast ? environmentFile : codexPath
-        let client: any AnswerGenerating = fast ? elevenLabs : conversationCodex
+        let path = fast ? resolvedEnvironmentFile : codexPath
+        let client: any AnswerGenerating = fast ? elevenLabs : (resolvedEnvironmentFile.isEmpty ? conversationCodex : (conversationFallback ?? conversationCodex))
         if let codexClient = client as? CodexClient { codexClient.serviceTier = fastMode ? "fast" : nil }
         if let fallback = client as? RateLimitFallbackClient {
             fallback.serviceTier = fastMode ? "fast" : nil
-            fallback.fallbackExecutable = environmentFile
+            fallback.fallbackExecutable = resolvedEnvironmentFile
             fallback.onFallback = { [weak self] in self?.conversationStatus = "Codex rate-limited · answering with ElevenLabs · GPT-6.1 Sol…" }
         }
-        let selectedModel = conversationModel; let effort = conversationEffort
+        let effort = conversationEffort
         var firstLatency: TimeInterval?
         if fast {
             elevenLabs.onPartial = { [weak self] text in
@@ -473,7 +459,7 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
         guard conversationProvider == .elevenLabs, warmTask == nil, !conversationBusy else { return }
         guard references.validationMessage == nil else { return }
         elevenLabs.systemPrompt = Prompt.resolvedSystem(mode: mode.spokenTemplate, custom: customPrompt(for: mode.spokenTemplate), references: references, delivery: spokenDelivery)
-        let file = environmentFile; let model = conversationModel; let effort = conversationEffort
+        let file = resolvedEnvironmentFile; let model = Self.resolvedModel(conversationModel); let effort = conversationEffort
         let id = UUID(); warmID = id
         if conversationTips.isEmpty { conversationStatus = "Preparing ElevenLabs connection…" }
         warmTask = Task {
@@ -496,7 +482,7 @@ enum ConversationProvider: String, CaseIterable { case elevenLabs = "ElevenLabs"
     func cancelCoding() {
         requestTask?.cancel()
         if let requestTask { codingDrain = requestTask }
-        codex.cancel()
+        codex.cancel(); codingElevenLabs.cancel()
     }
     func cancel() { cancelCoding(); cancelConversation() }
 

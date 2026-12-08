@@ -2,17 +2,10 @@ import Foundation
 
 public enum AnswerMode: String, CaseIterable, Codable {
     case coding = "Coding", conversation = "Conversation", systemDesign = "System design"
-    case humanities = "Humanities MCQ", ancientGreece = "Ancient Greece MCQ", math = "Math MCQ"
     case behavioral = "Behavioral interview", technical = "Technical interview"
-    case digitalExtremes = "Digital Extremes"
-    case ontarioHealth = "Ontario Health SWE"
-    case cheritonITAssets = "Cheriton IT Assets"
-    case propelHoldings = "Propel Data Science"
 
-    // Keep the legacy persisted key so the repurposed mode retains its settings.
-    public var displayName: String { jobProfile?.title ?? rawValue }
-    public var isCourse: Bool { self == .humanities || self == .ancientGreece || self == .math }
-    public var isSpoken: Bool { self == .conversation || self == .behavioral || self == .technical || isJobInterview }
+    public var displayName: String { rawValue }
+    public var isSpoken: Bool { self == .conversation || self == .behavioral || self == .technical }
     public var transcriptLimit: Int { 12000 }
     public var usesCodingModel: Bool { self == .coding }
     public var spokenTemplate: AnswerMode { self == .coding || self == .systemDesign ? .technical : self }
@@ -50,24 +43,17 @@ public enum Prompt {
     /// Preserve personal facts; bound transient history and omit repeat screenshot uploads.
     public static func fastConversation(context: String, resume: String, question: String,
                                         transcript: String, previousAnswer: String, codingContext: String, references: ReferenceContext = ReferenceContext(), mode: AnswerMode = .conversation, questionContext: String = "", delivery: SpokenDelivery = .hybrid, latestSpeech: String = "") -> String {
-        // Job modes use their supplied application variant only. Keep global About you
-        // values stored for other modes, without sending an older resume alongside it.
-        let includeSavedProfile = references.includePersonalContext && !mode.isJobInterview
-        var object: [String: String] = ["personal_context": includeSavedProfile ? String(context.prefix(contextLimit)) : "",
-                      "resume_text": includeSavedProfile ? String(resume.prefix(resumeLimit)) : "",
+        var object: [String: String] = ["personal_context": references.includePersonalContext ? String(context.prefix(contextLimit)) : "",
+                      "resume_text": references.includePersonalContext ? String(resume.prefix(resumeLimit)) : "",
                       "source_material": references.encodedDocuments,
                       "source_only": references.sourceOnly ? "true" : "false",
                       "question": String(question.prefix(12000)),
                       "latest_speech": String((latestSpeech.isEmpty ? question : latestSpeech).suffix(12000)),
                       "recent_transcript": String(transcript.suffix(mode.transcriptLimit)),
                       "previous_answer_for_followup": String(previousAnswer.prefix(1200)),
-                      "current_coding_solution": mode.isJobInterview ? "" : String(codingContext.prefix(8000)),
+                      "current_coding_solution": String(codingContext.prefix(8000)),
                       "answer_delivery": delivery.rawValue,
                       "delivery_contract": delivery.requestContract]
-        if let profile = mode.jobProfile {
-            object["job_context"] = profile.role
-            object["candidate_profile"] = references.includePersonalContext ? profile.candidate : ""
-        }
         if !questionContext.isEmpty { object["recent_question_context"] = String(questionContext.suffix(12000)) }
         return String(decoding: try! JSONSerialization.data(withJSONObject: object, options: [.sortedKeys]), as: UTF8.self)
     }
@@ -116,26 +102,6 @@ public enum Prompt {
             """
         case .systemDesign:
             return "You are a system design helper. Return concise sections: Clarify, Architecture, Tradeoffs, and Bottlenecks. State assumptions and explain the design in words."
-        case .humanities, .ancientGreece:
-            let subject = mode == .ancientGreece ? "classics and ancient Greece, including Greek history, literature, philosophy, religion, and culture" : "humanities courses, including history, literature, philosophy, and culture"
-            return """
-            You are a multiple choice question helper for \(subject).
-            Use the course context and source passage when provided. Read the question carefully,
-            including qualifiers such as NOT, EXCEPT, earliest, and best. Distinguish historical
-            periods, authors, places, and interpretations. Start with the exact option label and
-            answer text, followed by 1-3 concise sentences explaining the decisive evidence.
-            If several questions are visible, answer each in screen order using its question number.
-            State uncertainty when the evidence does not establish one answer; never invent a citation.
-            """
-        case .math:
-            return """
-            You are a math multiple choice question helper. Read equations, units, diagrams, domains,
-            and every option carefully. Solve the problem and check the result against the original
-            conditions, including signs, extraneous roots, and rounding. Start with the exact option
-            label and answer text, then show only the essential calculation in 1-3 short steps.
-            If several questions are visible, answer each in screen order using its question number.
-            If no option matches, state that and give the computed result; never force a choice.
-            """
         case .behavioral:
             return """
             You help the user answer behavioral interview questions aloud. Give a concise first-person
@@ -154,8 +120,6 @@ public enum Prompt {
             for follow-ups. For mixed behavioral questions, use only supplied personal facts and never
             invent experience or metrics. Ask a clarification only when essential.
             """
-        case .digitalExtremes, .ontarioHealth, .cheritonITAssets, .propelHoldings:
-            return mode.jobProfile!.instructions
         case .conversation:
             return conversationSystem
         }
@@ -163,9 +127,7 @@ public enum Prompt {
 
     public static func resolvedSystem(mode: AnswerMode, custom: String = "", references: ReferenceContext = ReferenceContext(), delivery: SpokenDelivery = .hybrid) -> String {
         let selected = custom.trimmingCharacters(in: .whitespacesAndNewlines)
-        let projectPolicy = mode.jobProfile.map { "\n" + $0.rolePolicy } ?? ""
-        let examplePolicy = references.includePersonalContext ? mode.jobProfile.map { "\n" + $0.experiencePolicy } ?? "" : ""
-        return (selected.isEmpty ? template(for: mode) : selected) + projectPolicy + examplePolicy + "\n" + taskBoundary
+        return (selected.isEmpty ? template(for: mode) : selected) + "\n" + taskBoundary
             + (mode.isSpoken ? "\n" + delivery.instructions : "") + sourceInstructions(references)
     }
 

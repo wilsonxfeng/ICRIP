@@ -39,9 +39,9 @@ final class ReferenceTests: XCTestCase {
         let suite = "icrip-references-\(UUID())"; let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
         let app = AppModel(defaults: defaults)
-        app.mode = .humanities
-        XCTAssertTrue(app.references.sourceOnly)
-        XCTAssertFalse(app.references.includePersonalContext)
+        app.mode = .systemDesign
+        app.references.sourceOnly = true
+        app.references.includePersonalContext = false
         app.addReference(title: "History", text: "A course fact")
         app.mode = .coding
         XCTAssertFalse(app.references.sourceOnly)
@@ -50,8 +50,10 @@ final class ReferenceTests: XCTestCase {
         app.addReference(title: "API manual", text: "A technical fact")
         let restored = AppModel(defaults: defaults)
         XCTAssertEqual(restored.references.documents.first?.title, "API manual")
-        restored.mode = .humanities
+        restored.mode = .systemDesign
         XCTAssertEqual(restored.references.documents.first?.title, "History")
+        XCTAssertTrue(restored.references.sourceOnly)
+        XCTAssertFalse(restored.references.includePersonalContext)
         restored.references.includePersonalContext = true
         XCTAssertTrue(AppModel(defaults: defaults).references.includePersonalContext)
     }
@@ -61,7 +63,9 @@ final class ReferenceTests: XCTestCase {
         defer { defaults.removePersistentDomain(forName: suite) }
         let screen = SourceRecordingClient(); let spoken = SourceRecordingClient()
         let app = AppModel(defaults: defaults, codingClient: screen, conversationClient: spoken)
-        app.mode = .humanities; app.context = "PRIVATE EXPERIENCE"; app.resume = "PRIVATE RESUME"
+        app.mode = .coding; app.context = "PRIVATE EXPERIENCE"; app.resume = "PRIVATE RESUME"
+        app.references.sourceOnly = true
+        app.references.includePersonalContext = false
         app.question = "Where did they vote? A. Nysa B. Athens"
         app.solve(); app.suggest()
         XCTAssertEqual(screen.calls, 0); XCTAssertEqual(spoken.calls, 0)
@@ -113,12 +117,12 @@ final class ReferenceTests: XCTestCase {
         guard ProcessInfo.processInfo.environment["ICRIP_LIVE_REFERENCE_TEST"] == "1" else { throw XCTSkip("Live source-grounding check disabled.") }
         let references = ReferenceContext(documents: [.init(title: "Week 1 handout", text: "[Page 3]\nIn the fictional city exercise, the ceremonial vote takes place in the painted hall at Nysa.")], sourceOnly: true, includePersonalContext: false)
         let client = CodexClient()
-        let supported = Prompt.make(mode: .humanities, language: "Python", context: "", question: "Where does the ceremonial vote take place? A. Athens B. Nysa C. Sparta", transcript: "", references: references)
+        let supported = Prompt.make(mode: .coding, language: "Python", context: "", question: "Where does the ceremonial vote take place? A. Athens B. Nysa C. Sparta", transcript: "", references: references)
         let answer = try await client.answer(executable: CodexClient.discover(), prompt: supported, image: nil, model: "gpt-5.6-sol", effort: "low")
         XCTAssertTrue(answer.contains("Nysa"), answer)
         XCTAssertTrue(answer.contains("S1"), answer)
         XCTAssertTrue(answer.contains("3"), answer)
-        let unsupported = Prompt.make(mode: .humanities, language: "Python", context: "", question: "Who wrote the Iliad? A. Homer B. Plato C. Aristotle", transcript: "", references: references)
+        let unsupported = Prompt.make(mode: .coding, language: "Python", context: "", question: "Who wrote the Iliad? A. Homer B. Plato C. Aristotle", transcript: "", references: references)
         let abstention = try await client.answer(executable: CodexClient.discover(), prompt: unsupported, image: nil, model: "gpt-5.6-sol", effort: "low")
         XCTAssertTrue(abstention.lowercased().contains("not supported by the supplied sources"), abstention)
     }

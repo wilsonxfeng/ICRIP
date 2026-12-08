@@ -55,14 +55,8 @@ final class ConversationTests: XCTestCase {
             let prompt = Prompt.make(mode: mode, language: "Python", context: context,
                                      question: "What did you learn?", transcript: "", resume: resume)
             let object = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(String(prompt.split(separator: "\n").last!).utf8)) as? [String: String])
-            if let profile = mode.jobProfile {
-                XCTAssertEqual(object["personal_context"], "")
-                XCTAssertEqual(object["resume_text"], "")
-                XCTAssertEqual(object["candidate_profile"], profile.candidate)
-            } else {
-                XCTAssertEqual(object["personal_context"], context)
-                XCTAssertEqual(object["resume_text"], resume)
-            }
+            XCTAssertEqual(object["personal_context"], context)
+            XCTAssertEqual(object["resume_text"], resume)
         }
         let bounded = Prompt.fastConversation(context: String(repeating: "x", count: 80000),
             resume: String(repeating: "y", count: 100000), question: "Question", transcript: "",
@@ -290,7 +284,7 @@ final class ConversationTests: XCTestCase {
             print(String(format: "BENCH Codex CLI %@: full %.3fs", name, elapsed))
         }
         let data = try JSONSerialization.data(withJSONObject: results, options: [.prettyPrinted, .sortedKeys])
-        try data.write(to: root.appendingPathComponent("docs/conversation-app-benchmark.json"))
+        try data.write(to: benchmarkOutput("conversation-app-benchmark.json"))
     }
 
     @MainActor func testLiveLargeProfileLatencyWhenEnabled() async throws {
@@ -315,7 +309,7 @@ final class ConversationTests: XCTestCase {
             XCTAssertTrue(answer.lowercased().contains("search index"))
             print(String(format: "PROFILE BENCH %d / %d chars: first %.3fs / full %.3fs", repetition, prompt.count, first ?? elapsed, elapsed))
         }
-        try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys]).write(to: root.appendingPathComponent("docs/conversation-profile-benchmark.json"))
+        try JSONSerialization.data(withJSONObject: rows, options: [.prettyPrinted, .sortedKeys]).write(to: benchmarkOutput("conversation-profile-benchmark.json"))
     }
 }
 
